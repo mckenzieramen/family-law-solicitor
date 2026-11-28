@@ -412,7 +412,7 @@ html body .client-home #resources.client-faq>details[open]>p{animation:faqSoftRe
 @media(max-width:600px){html body .client-home #resources.client-faq{padding:32px 16px!important}html body .client-home #resources.client-faq>details>summary{padding:16px!important;font-size:15px!important}html body .client-home #resources.client-faq>details>p{margin:0 16px!important;font-size:15px!important}}
 @media(prefers-reduced-motion:reduce){html body .client-home #resources.client-faq>details[open]>p{animation:none!important}}
 </style>
-<link rel="stylesheet" href="/docs/clean-navigation-icons.css?v=nav-contrast-6">
+<link rel="stylesheet" href="/docs/clean-navigation-icons.css?v=flush-header-9">
 <style id="prevail-card-scroll-motion">
 @media(prefers-reduced-motion:no-preference){
 .prevail-why-grid[data-motion-ready]>.prevail-reveal-card{opacity:0;transform:translate3d(0,28px,0);transition:opacity 720ms ease,transform 850ms cubic-bezier(.22,1,.36,1);transition-delay:var(--reveal-delay,0ms)}
@@ -448,7 +448,11 @@ html body .client-home #resources.client-faq>details[open]>p{animation:faqSoftRe
 .client-home .premium-booking-navigation .premium-next:not(:disabled){background:#102a3a!important;color:white!important;border-color:#102a3a!important}
 @media(max-width:1000px){.client-home .consultation-wide{grid-template-columns:1fr!important}.client-home .consultation-wide>div:first-child{padding:28px!important}}
 @media(max-width:620px){.client-home .premium-booking-grid{grid-template-columns:1fr!important}.client-home .premium-calendar-days button{min-height:36px!important}}
-</style><style>.client-home .premium-time-grid button[data-state=requestable]:not([aria-pressed=true]){background:#edf5ff!important;border-color:#aac8ef!important;color:#174779!important}.client-home .premium-time-grid button[data-state=booked]{background:#fce8e8!important;border-color:#e6b0b0!important;color:#a13c3c!important}.client-home .premium-booking-head-icon svg{display:block;flex:none}</style><style id="remove-top-contact">body .site-header{top:0!important}</style></head>
+</style><style>.client-home .premium-time-grid button[data-state=requestable]:not([aria-pressed=true]){background:#edf5ff!important;border-color:#aac8ef!important;color:#174779!important}.client-home .premium-time-grid button[data-state=booked]{background:#fce8e8!important;border-color:#e6b0b0!important;color:#a13c3c!important}.client-home .premium-booking-head-icon svg{display:block;flex:none}</style><style id="remove-top-contact">
+html:root{--public-contact-height:0px!important}
+html body:has(.client-home){margin:0!important;padding-top:0!important}
+html body:has(.client-home)>header.site-header.site-header:is(.is-scrolled,:not(.is-scrolled)){position:fixed!important;inset:0 0 auto 0!important;top:0!important;margin:0!important;transform:none!important;translate:none!important;animation:none!important;width:100%!important;background:#f8f5ee!important;background-image:none!important}
+</style></head>
 <body>
 <header class="site-header" >
  <a class="brand" href="/" aria-label="Prevail Family Law home"><img class="prevail-real-logo" src="/docs/Prevail-Family-Law-Horizontal-Logo-2.webp?v=header-logo-2" alt="Prevail Family Law" width="1600" height="534"></a>
