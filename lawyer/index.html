@@ -18,7 +18,7 @@ html.auth-revealing #staff-checklist,html.auth-revealing #employee-panel{animati
 <base href="/docs/lawyer/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lawyer Workspace | Prevail Family Law</title>
+<title>Owner Portal | Prevail Family Law</title>
 <link rel="stylesheet" href="/docs/homepage.css?v=editorial-8">
 <link rel="stylesheet" href="/docs/admin/dashboard.css?v=admin-dashboard-11">
 <style>
@@ -31,32 +31,96 @@ html.auth-revealing #staff-checklist,html.auth-revealing #employee-panel{animati
 <link rel="icon" type="image/png" href="/favicon.png?v=clean1">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=clean1">
 <link rel="stylesheet" href="/prevail-brand.css?v=executive-navy-gold-1">
-</head>
+<style id="pfl-admin-login-v3">
+#staff-entry:not([hidden]){display:grid!important;place-items:center;min-height:100dvh;padding:24px;box-sizing:border-box;background:#f8f5ef}
+#staff-entry .admin-sign-in-card{width:min(1040px,100%)!important;max-width:none!important;padding:0!important;background:#fff;border:1px solid #e9e1d6;border-radius:12px;overflow:hidden;box-shadow:0 8px 32px #172b3a0a}
+#staff-entry .admin-sign-in-header{display:flex!important;align-items:center;justify-content:space-between;padding:16px 24px!important;border-bottom:1px solid #b49a72;background:#fff}
+#staff-entry .admin-brand-logo{width:230px!important;max-width:55%;height:auto!important;object-fit:contain}
+#staff-entry a{color:#806642;font-size:13px}
+#staff-entry .pfl-admin-grid{display:grid;grid-template-columns:43% 57%;min-height:560px}
+#staff-entry .pfl-admin-intro{background:#e9e1d6;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;color:#172b3a}
+#staff-entry .pfl-admin-intro img{width:100%;height:240px;object-fit:cover;border-radius:12px}
+#staff-entry .pfl-admin-intro h2{font:500 30px Inter,Arial,sans-serif;margin:16px 0}
+#staff-entry .pfl-admin-intro p,#staff-entry .admin-sign-in-body p{font:14px/1.65 Inter,Arial,sans-serif;color:#625e57}
+#staff-entry .pfl-admin-intro small,#staff-entry .pfl-admin-eyebrow,#staff-entry .pfl-admin-access{font:12px Inter,Arial,sans-serif;color:#806642}
+#staff-entry .admin-sign-in-body{padding:32px 40px!important;text-align:left!important;min-width:0;display:flex;flex-direction:column;justify-content:center}
+#staff-entry .pfl-admin-access{text-align:right;margin-bottom:32px}
+#staff-entry .pfl-admin-eyebrow{letter-spacing:2px}
+#staff-entry h1{font:500 30px Inter,Arial,sans-serif!important;color:#172b3a!important;margin:10px 0!important}
+#staff-entry #staff-login:not([hidden]){display:grid!important;gap:12px}
+#staff-entry #staff-login label{font:500 14px Inter,Arial,sans-serif;color:#172b3a}
+#staff-entry #staff-login input{width:100%;box-sizing:border-box;min-height:46px;border:1px solid #d8cbbb;border-radius:6px;padding:12px;background:#fff;color:#172b3a}
+#staff-entry #staff-login button[type=submit]{background:#172b3a!important;color:white!important;border:0;border-radius:6px;padding:14px;width:100%}
+#staff-entry .pfl-admin-password{position:relative}
+#staff-entry .pfl-admin-password input{padding-right:48px!important}
+#staff-entry #admin-password-toggle{position:absolute;right:5px;top:50%;transform:translateY(-50%);background:transparent!important;color:#806642!important;border:0!important;width:40px!important;padding:8px!important;display:grid;place-items:center}
+#staff-entry .pfl-admin-note{border-top:1px solid #e9e1d6;padding-top:20px;margin-top:24px;text-align:center;font-size:12px!important}
+#staff-entry .pfl-admin-footer{display:flex;justify-content:space-between;gap:12px;background:#f8f5ef;padding:14px 24px;font:12px Inter,Arial,sans-serif;color:#625e57}
+@media(max-width:700px){#staff-entry:not([hidden]){padding:12px}#staff-entry .pfl-admin-grid{grid-template-columns:1fr}#staff-entry .pfl-admin-intro img{height:170px}#staff-entry .admin-sign-in-body{padding:24px!important}}
+</style>
+<style id="pfl-admin-login-refinement">
+#staff-entry:not([hidden]){padding:clamp(16px,4vh,40px)!important;background:#f8f5ef!important}
+#staff-entry .admin-sign-in-card{width:min(100%,980px)!important;border-radius:10px!important;box-shadow:0 16px 48px rgba(23,43,58,.07)!important}
+#staff-entry .admin-sign-in-header{padding:14px 30px!important;min-height:0!important}
+#staff-entry .admin-brand-logo{width:210px!important;max-height:70px!important;object-fit:contain;border:0!important;background:transparent!important;padding:0!important}
+#staff-entry .admin-sign-in-header a{text-decoration:none}
+#staff-entry .pfl-admin-grid{grid-template-columns:42% 58%;min-height:0!important}
+#staff-entry .pfl-admin-intro{padding:26px!important;gap:26px!important;justify-content:flex-start!important;background:#e9e1d6!important}
+#staff-entry .pfl-admin-intro img{height:230px!important;border-radius:6px!important}
+#staff-entry .pfl-admin-intro h2{font:400 32px/1.18 Georgia,serif!important;margin:12px 0!important}
+#staff-entry .pfl-admin-intro>div{margin-top:12px}
+#staff-entry .pfl-admin-intro>small:last-child{margin-top:auto;padding-top:18px;border-top:1px solid #cfc2af}
+#staff-entry .admin-sign-in-body{padding:30px 44px!important;justify-content:flex-start!important;gap:0!important}
+#staff-entry .pfl-admin-access{font-size:10px!important;letter-spacing:1.2px;margin:0 0 22px!important}
+#staff-entry .pfl-admin-eyebrow{font-size:11px!important;letter-spacing:2px}
+#staff-entry h1{font:400 38px/1.15 Georgia,serif!important;margin:10px 0!important}
+#staff-entry .admin-sign-in-body>p{margin:0 0 22px}
+#staff-entry #staff-login:not([hidden]){display:grid!important;gap:16px!important;margin:0!important}
+#staff-entry .pfl-field{display:grid;gap:7px;min-width:0}
+#staff-entry #staff-login label{margin:0!important;padding:0!important;font-size:13px!important;font-weight:600!important}
+#staff-entry #staff-login input{margin:0!important;height:46px!important;min-height:46px!important;font-size:14px!important;border-radius:5px!important}
+#staff-entry #staff-login input:focus{outline:2px solid #b49a72!important;outline-offset:1px!important}
+#staff-entry #staff-login button[type=submit]{margin:4px 0 0!important;min-height:48px!important;font-size:14px!important;border-radius:5px!important}
+#staff-entry #staff-login button[type=submit]:hover{background:#243e50!important}
+#staff-entry .staff-preview-link{align-self:flex-start;margin:16px 0 0!important;font-size:12px!important;font-weight:500!important}
+#staff-entry #auth-status{font-size:12px!important;margin:12px 0 0!important}
+#staff-entry .pfl-admin-note{margin:20px 0 0!important;padding-top:16px!important;font-size:11px!important;line-height:1.6!important;text-align:left!important}
+#staff-entry .pfl-admin-footer{padding:12px 30px!important;font-size:11px!important}
+@media(max-width:700px){#staff-entry .pfl-admin-grid{grid-template-columns:1fr!important}#staff-entry .pfl-admin-intro{padding:20px!important;gap:12px!important}#staff-entry .pfl-admin-intro img{height:160px!important}#staff-entry .pfl-admin-intro>div{margin:0}#staff-entry .pfl-admin-intro h2{font-size:26px!important}#staff-entry .admin-sign-in-body{padding:26px!important}#staff-entry .admin-sign-in-header,#staff-entry .pfl-admin-footer{padding:14px 20px!important}}
+</style>
+<style id="pfl-input-icons">#staff-entry .pfl-icon-field{position:relative}#staff-entry .pfl-input-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#806642;pointer-events:none}#staff-entry #staff-login .pfl-icon-field input{padding-left:43px!important}#staff-entry #staff-login input::placeholder{color:#8a8177;opacity:1}#staff-entry #admin-password-toggle{top:50%!important;transform:translateY(-50%)!important}</style>
+<style id="pfl-compact-login">
+#staff-entry:not([hidden]){min-height:100dvh;place-items:center;background:#f8f5ef!important;padding:24px!important}
+#staff-entry .admin-sign-in-card{width:min(100%,460px)!important;border-radius:12px!important;box-shadow:0 18px 60px rgba(23,43,58,.08)!important}
+#staff-entry .admin-sign-in-header{flex-direction:column;justify-content:center;gap:12px;padding:28px 32px 22px!important;border-bottom:1px solid #e9e1d6!important}
+#staff-entry .admin-brand-logo{width:240px!important;max-width:85%!important;max-height:90px!important}
+#staff-entry .admin-sign-in-header a{font-size:11px!important}
+#staff-entry .pfl-admin-grid{display:block!important;min-height:0!important}
+#staff-entry .pfl-admin-intro{display:none!important}
+#staff-entry .admin-sign-in-body{padding:30px 36px!important}
+#staff-entry .pfl-admin-access{display:none!important}
+#staff-entry .pfl-admin-eyebrow{letter-spacing:2px!important}
+#staff-entry h1{font-size:34px!important}
+#staff-entry .pfl-admin-footer{justify-content:center!important;flex-wrap:wrap;gap:8px 16px}
+#staff-entry .pfl-admin-note{text-align:center!important}
+@media(max-width:480px){#staff-entry:not([hidden]){padding:14px!important}#staff-entry .admin-sign-in-body{padding:26px 22px!important}}
+</style>
+<style id="pfl-signin-finish">#staff-entry .staff-preview-link{display:none!important}#staff-entry #staff-login button[type=submit]{display:flex!important;align-items:center;justify-content:center;gap:12px;background:#172b3a!important;color:#fff!important;font:600 14px/1.4 Inter,Arial,sans-serif!important;letter-spacing:.025em;border:1px solid #172b3a!important;border-radius:6px!important;min-height:48px!important;box-shadow:none!important;transition:background .15s ease}#staff-entry #staff-login button[type=submit]:hover{background:#294252!important}#staff-entry #staff-login button[type=submit]:disabled{opacity:.6;cursor:wait}</style></head>
 <body class="solicitor-profile" data-lawyer>
 <div id="prevail-auth-loader" aria-label="Opening your workspace"><style>@keyframes matterBalance{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}@keyframes matterProgress{from{transform:translateX(-100%)}to{transform:translateX(300%)}}.matter-balance{transform-origin:32px 16px;animation:matterBalance 1.8s ease-in-out infinite}.matter-progress{animation:matterProgress 1.3s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.matter-balance,.matter-progress{animation:none}}</style><div role="status" style="min-height:260px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px"><svg aria-hidden="true" width="62" height="62" viewBox="0 0 64 64" fill="none" stroke="#a47b36" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8V53M20 55H44"/><circle cx="32" cy="7" r="2"/><g class="matter-balance"><path d="M10 16H54M13 16L4 38H22L13 16ZM51 16L42 38H60L51 16Z"/><path d="M4 38Q13 49 22 38M42 38Q51 49 60 38"/></g></svg><div style="font:17px Georgia;letter-spacing:2px">PREVAIL</div><div style="font:10px Georgia;letter-spacing:3px">FAMILY LAW</div><div style="width:85px;height:2px;background:#e7dcc9;overflow:hidden;margin-top:8px"><div class="matter-progress" style="width:35%;height:100%;background:#a47b36"></div></div><div style="font-size:11px;color:#a47b36">Loading workspace records...</div></div></div>
-<main class="admin-sign-in" id="staff-entry" hidden>
- <section class="admin-sign-in-card" aria-labelledby="staff-sign-in-title">
-  <header class="admin-sign-in-header">
-   <img class="admin-brand-logo" src="/prevail-official-logo.png" alt="Prevail Family Law">
-   <span class="admin-sign-in-brand">Staff workspace</span>
-  </header>
-  <div class="admin-sign-in-body">
-   <h1 id="staff-sign-in-title">Staff sign-in</h1>
-   <form id="staff-login" hidden>
-    <label>Email address<input name="email" type="email" autocomplete="username" required></label>
-    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+<main class="admin-sign-in" id="staff-entry" hidden><section class="admin-sign-in-card" aria-labelledby="staff-sign-in-title"><header class="admin-sign-in-header"><img class="admin-brand-logo" src="/docs/Prevail-Family-Law-Horizontal-Logo-2.webp" alt="Prevail Family Law"></header><div class="pfl-admin-grid"><aside class="pfl-admin-intro"><img src="/docs/family-law-consultation.webp" alt="Family law consultation"><div><small>PRIVATE LEGAL WORKSPACE</small><h2>Brighter Days Ahead.</h2><p>A dedicated workspace for your legal practice, client matters and professional responsibilities.</p></div><small>Authorised personnel only</small></aside><div class="admin-sign-in-body"><small class="pfl-admin-access">PRIVATE STAFF ACCESS</small><small class="pfl-admin-eyebrow">OWNER PORTAL</small><h1 id="staff-sign-in-title">Welcome back.</h1><p>Please sign in to your professional workspace.</p><form id="staff-login" hidden>
+    <div class="pfl-field"><label for="admin-email">Email address</label><div class="pfl-icon-field"><svg class="pfl-input-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input id="admin-email" name="email" type="email" autocomplete="username" placeholder="name@example.com" required></div></div>
+    <div class="pfl-field"><label for="admin-password">Password</label><div class="pfl-admin-password pfl-icon-field"><svg class="pfl-input-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><input id="admin-password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required><button type="button" id="admin-password-toggle" aria-label="Show password" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
     <button type="submit">Sign in</button>
    </form>
    <p id="auth-status" class="entry-note" role="status"></p>
    <button id="staff-logout" type="button" hidden>Sign out</button>
-  </div>
- </section>
-</main>
+  <p class="pfl-admin-note">For authorised Prevail Family Law personnel only. All client information must remain confidential.</p></div></div><footer class="pfl-admin-footer"><span>© 2026 Prevail Family Law</span><span>Privacy &amp; Confidentiality</span></footer></section></main>
 <section class="profile-page" id="staff-checklist" hidden>
  <h2>Legal Assistant Duties</h2>
  <p id="save-status" role="status"></p>
  <div id="duty-groups" class="duty-groups"></div>
 </section>
 <section class="profile-page" id="employee-panel" hidden><h2>Add employee</h2><p>Enter the UID from an existing Firebase Authentication account.</p><form id="employee-form"><label>Employee UID <input name="uid" required maxlength="128"></label><button class="profile-button">Grant admin access</button></form><p id="employee-status" role="status"></p><nav aria-label="Solicitor workspace shortcuts" class="lawyer-shortcuts"><a href="/admin/#work-matters">Matters</a><a href="/admin/#work-approvals">Approvals</a><a href="/admin/#work-calendar">Calendar</a><a href="/admin/#work-documents">Documents</a><a href="/admin/#work-queue">Tasks</a><a href="/admin/">Full workspace</a></nav></section><script type="module" src="../admin/firebase-admin.js?v=auth-transition-60"></script>
-<link rel="stylesheet" href="/docs/live-chat.css?v=6"><script type="module" src="/docs/live-chat.js?v=49"></script></body>
+<link rel="stylesheet" href="/docs/live-chat.css?v=6"><script type="module" src="/docs/live-chat.js?v=49"></script><script>document.getElementById('admin-password-toggle').addEventListener('click',function(){const p=document.getElementById('admin-password');const show=p.type==='password';p.type=show?'text':'password';this.setAttribute('aria-label',show?'Hide password':'Show password');this.setAttribute('aria-pressed',String(show));});</script></body>
 </html>
