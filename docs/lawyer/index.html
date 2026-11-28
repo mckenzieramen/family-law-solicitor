@@ -9,21 +9,33 @@
 [hidden]{display:none!important}#staff-login label{display:block;margin:12px 0}#staff-login input{display:block;width:100%;padding:9px;border:1px solid #b9a7ad;border-radius:5px;font:inherit}#staff-login button,#staff-logout{cursor:pointer;font:inherit;border:0}#staff-logout{padding:8px 12px;border-radius:5px}#staff-checklist .duty-group{border:1px solid #ded7cd;background:#fffdf8;border-radius:8px;padding:14px}
 </style>
 <link rel="stylesheet" href="/docs/prevail-reference-theme.css?v=20261123">
-</head>
+<style>
+body[data-lawyer]{background:#f8f5ef;color:#333;font-family:Inter,Arial,sans-serif;margin:0}
+.pfl-header{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,5vw,72px);background:white;border-bottom:1px solid #b49a72}.pfl-header img{width:260px;max-width:55vw;height:auto;display:block}.pfl-header a{color:#172b3a;font-size:14px}
+body[data-lawyer] .staff-entry{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:1040px;margin:clamp(24px,7vh,80px) auto;padding:0;border:1px solid #e9e1d6;border-radius:8px;overflow:hidden;background:white}
+body[data-lawyer] .staff-entry-intro{background:#e9e1d6;padding:clamp(28px,5vw,64px);color:#172b3a;display:flex;flex-direction:column;justify-content:center}
+body[data-lawyer] .staff-entry-action{padding:clamp(28px,5vw,64px);background:white}
+body[data-lawyer] .staff-entry h1,body[data-lawyer] .staff-entry h2{font-family:Georgia,serif;color:#172b3a;font-weight:500}body[data-lawyer] .staff-entry h1{font-size:clamp(32px,4vw,52px)}body[data-lawyer] .profile-eyebrow{color:#806642;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+body[data-lawyer] #staff-login input{box-sizing:border-box;min-height:48px;padding:12px;border:1px solid #cfc5b6;background:white;color:#333;margin-top:8px}
+body[data-lawyer] #staff-login .profile-button{background:#172b3a;color:white;width:100%;padding:14px;border-radius:5px;margin-top:12px}
+.pfl-password{position:relative;display:block}.pfl-password input{padding-right:90px!important}.pfl-password button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:transparent;color:#172b3a;padding:8px;font-size:13px!important}
+body[data-lawyer] :focus-visible{outline:2px solid #806642;outline-offset:3px}.pfl-note{font-size:12px;color:#625e57;line-height:1.6;margin-top:24px}
+@media(max-width:700px){body[data-lawyer] .staff-entry{grid-template-columns:1fr;margin:20px}.pfl-header{padding:14px}}
+</style></head>
 <body class="solicitor-profile" data-lawyer>
-<main class="profile-page staff-entry">
+<header class="pfl-header"><a href="../"><img src="../Prevail-Family-Law-Horizontal-Logo.webp" alt="Prevail Family Law"></a><a href="../">Back to website</a></header><main class="profile-page staff-entry">
  <section class="staff-entry-intro">
-  <p class="profile-eyebrow">Family Law Firm · Staff workspace</p>
-  <h1>Lawyer Workspace</h1>
-  <p>Track legal assistant duties and save checklist progress to the firm’s Firebase project.</p>
+  <p class="profile-eyebrow">Prevail Family Law · Solicitor portal</p>
+  <h1>Brighter Days Ahead.</h1>
+  <p>Your dedicated workspace for legal matters, client relationships and professional responsibilities.</p>
  </section>
  <section class="staff-entry-action">
-  <h2>Staff sign-in</h2>
+  <h2>Welcome back.</h2><p>Sign in to your professional workspace.</p>
   <form id="staff-login" hidden>
    <label>Email<input name="email" type="email" autocomplete="username" required></label>
-   <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
-   <button class="profile-button" type="submit">Sign in</button>
-  </form>
+   <label for="pfl-password">Password</label><div class="pfl-password"><input id="pfl-password" name="password" type="password" autocomplete="current-password" required><button id="pfl-toggle" type="button" aria-controls="pfl-password" aria-pressed="false">Show</button></div>
+   <button class="profile-button" type="submit">Sign in to workspace</button>
+  </form><p class="pfl-note">For authorised Prevail Family Law personnel only. Client information must remain confidential.</p>
   <p id="auth-status" class="entry-note" role="status">Connecting to Firebase…</p>
   <button id="staff-logout" type="button" hidden>Sign out</button>
  </section>
@@ -34,5 +46,5 @@
  <div id="duty-groups" class="duty-groups"></div>
 </section>
 <section class="profile-page" id="employee-panel" hidden><h2>Add employee</h2><p>Enter the UID from an existing Firebase Authentication account.</p><form id="employee-form"><label>Employee UID <input name="uid" required maxlength="128"></label><button class="profile-button">Grant admin access</button></form><p id="employee-status" role="status"></p><a href="../admin/">Open admin workspace</a></section><script type="module" src="../admin/firebase-admin.js?v=admin-role"></script>
-<link rel="stylesheet" href="/docs/live-chat.css?v=6"><script type="module" src="/docs/live-chat.js?v=6"></script></body>
+<link rel="stylesheet" href="/docs/live-chat.css?v=6"><script type="module" src="/docs/live-chat.js?v=6"></script><script>document.getElementById('pfl-toggle').addEventListener('click',function(){const p=document.getElementById('pfl-password');const show=p.type==='password';p.type=show?'text':'password';this.textContent=show?'Hide':'Show';this.setAttribute('aria-pressed',String(show));});</script></body>
 </html>
