@@ -3,21 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lawyer Workspace | Family Law Firm</title>
+<title>Owner Portal | Prevail Family Law</title>
 <link rel="stylesheet" href="../homepage.css?v=editorial-8">
 
 <link rel="stylesheet" href="/docs/prevail-reference-theme.css?v=20261123">
 <style>
-html{background:#f4f0e7}body[data-lawyer]{margin:0;background:transparent;color:#102337;font-family:Arial,sans-serif}body[data-lawyer] #staff-entry:not([hidden]){display:block!important;width:min(494px,calc(100% - 32px));max-width:none;margin:clamp(24px,9vh,80px) auto;padding:0;background:#fffdf9;border:1px solid #ded5c7;border-radius:20px;overflow:hidden;box-shadow:0 24px 55px #172b3a12;box-sizing:border-box}#staff-entry .law-login-header{display:flex;align-items:center;gap:16px;background:#0e1e31;color:white;padding:22px 36px;border-bottom:2px solid #b58b45;font:21px Georgia,serif}#staff-entry .law-login-header img{width:208px;max-width:52%;height:auto;background:#fffdf9;border-radius:10px;padding:8px;box-sizing:border-box}#staff-entry .staff-entry-action{padding:36px 37px;background:#fffdf9}#staff-entry h2{font:34px Georgia,serif;color:#102337;margin:0 0 26px}#staff-login:not([hidden]){display:grid;gap:12px}#staff-login label{font-size:16px;font-weight:600;color:#102337}#staff-login input{display:block;width:100%;box-sizing:border-box;min-height:50px;border:1px solid #d8cbbb;border-radius:8px;background:#fff;padding:12px;font:15px Arial,sans-serif;margin:8px 0 6px}#staff-login .profile-button{width:100%;background:#b58b45;color:white;border:1px solid #a77c38;border-radius:8px;min-height:51px;font-size:17px;font-weight:600;margin-top:8px}#staff-login .pfl-password{position:relative}#staff-login .pfl-password input{padding-right:48px;margin-top:0}#staff-login #pfl-toggle{position:absolute;right:6px;top:5px;width:40px;height:40px;background:transparent;border:0;color:#806642;display:grid;place-items:center;padding:0;cursor:pointer}#staff-entry .law-note,#staff-entry .entry-note{font-size:14px;line-height:1.6;color:#526477;margin-top:18px}#staff-entry :focus-visible{outline:2px solid #806642;outline-offset:3px}@media(max-width:480px){#staff-entry .law-login-header{padding:18px;gap:12px;font-size:17px}#staff-entry .staff-entry-action{padding:24px}#staff-entry h2{font-size:29px}}
+html{background:#f8f5ef}body[data-lawyer]{margin:0;background:#f8f5ef;color:#172b3a;font:14px Arial,sans-serif}
+html body[data-lawyer] #staff-entry:not([hidden]){display:block!important;width:min(508px,calc(100% - 32px))!important;max-width:none!important;margin:35px auto!important;padding:0!important;background:#fff!important;border:1px solid #e9e1d6!important;border-radius:12px!important;overflow:hidden;box-shadow:0 18px 60px #172b3a12;box-sizing:border-box}
+#staff-entry .law-login-header{display:flex!important;justify-content:center;align-items:center;padding:30px 36px!important;background:#fff!important;border-bottom:1px solid #e9e1d6;min-height:144px;box-sizing:border-box}
+#staff-entry .law-login-header img{width:260px;max-width:90%;height:auto;object-fit:contain}
+#staff-entry .staff-entry-action{padding:32px 39px 34px!important;background:#fff!important;display:block!important}
+#staff-entry .owner-eyebrow{font:12px Arial,sans-serif;letter-spacing:2px;color:#806642;margin:0 0 12px}
+#staff-entry h2{font:400 38px/1.15 Georgia,serif!important;color:#172b3a!important;margin:0 0 14px!important}
+#staff-entry .owner-intro{font:15px/1.6 Arial,sans-serif;color:#526477;margin:0 0 24px}
+#staff-entry #staff-login:not([hidden]){display:grid!important;gap:18px;margin:0!important}
+#staff-entry .owner-field{display:grid;gap:7px}
+#staff-entry #staff-login label{font:600 14px Arial,sans-serif;color:#172b3a;margin:0!important}
+#staff-entry .owner-input{position:relative}
+#staff-entry .owner-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#806642;pointer-events:none}
+#staff-entry #staff-login input{display:block;width:100%;box-sizing:border-box;height:51px;min-height:51px;border:1px solid #d8cbbb;border-radius:5px;background:#fff;padding:12px 45px!important;font:14px Arial,sans-serif;margin:0!important;color:#172b3a}
+#staff-entry #staff-login input::placeholder{color:#8a8177}
+#staff-entry #staff-login .profile-button{width:100%;background:#172b3a!important;color:#fff!important;border:0;border-radius:6px;min-height:54px;font:600 15px Arial,sans-serif;margin:4px 0 0!important}
+#staff-entry #staff-login .profile-button:hover{background:#294252!important}
+#staff-entry #pfl-toggle{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:40px;height:40px;background:transparent!important;border:0;color:#806642;display:grid;place-items:center;padding:0;cursor:pointer}
+#staff-entry .entry-note{font:14px/1.6 Arial,sans-serif;color:#526477;margin:12px 0 0}
+#staff-entry .law-note{border-top:1px solid #e9e1d6;padding-top:18px;margin:24px 0 0;text-align:center;font:12px/1.7 Arial,sans-serif;color:#526477}
+#staff-entry .owner-footer{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;background:#f8f5ef;padding:14px 18px;font:12px Arial,sans-serif;color:#526477}
+#staff-entry :focus-visible{outline:2px solid #b49a72;outline-offset:2px}
+@media(max-width:480px){html body[data-lawyer] #staff-entry:not([hidden]){margin:16px auto!important}#staff-entry .staff-entry-action{padding:26px 24px!important}#staff-entry .law-login-header{min-height:115px;padding:22px!important}#staff-entry h2{font-size:32px!important}}
 </style></head>
 <body class="solicitor-profile" data-lawyer>
-<main id="staff-entry" class="profile-page staff-entry" ><header class="law-login-header"><img src="/prevail-official-logo.png" alt="Prevail Family Law"><span>Solicitor workspace</span></header><section class="staff-entry-action"><h2>Solicitor sign-in</h2><form id="staff-login" hidden>
-   <label>Email address<input name="email" type="email" autocomplete="username" required></label>
-   <label for="pfl-password">Password</label><div class="pfl-password"><input id="pfl-password" name="password" type="password" autocomplete="current-password" required><button id="pfl-toggle" type="button" aria-controls="pfl-password" aria-pressed="false" aria-label="Show password"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path id="pfl-slash" d="M3 3l18 18" hidden/></svg></button></div>
-   <button class="profile-button" type="submit">Sign in</button>
-  </form><p id="auth-status" class="entry-note" role="status">Connecting to Firebase…</p>
-  <button id="staff-logout" type="button" hidden>Sign out</button>
- <p class="law-note">For authorised Prevail Family Law personnel only.</p></section></main>
+<main id="staff-entry" class="profile-page staff-entry"><header class="law-login-header"><img src="/docs/Prevail-Family-Law-Horizontal-Logo-2.webp" alt="Prevail Family Law"></header><section class="staff-entry-action"><p class="owner-eyebrow">OWNER PORTAL</p><h2>Welcome back.</h2><p class="owner-intro">Please sign in to your professional workspace.</p><form id="staff-login" hidden><div class="owner-field"><label for="owner-email">Email address</label><div class="owner-input"><svg class="owner-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input id="owner-email" name="email" type="email" autocomplete="username" placeholder="name@example.com" required></div></div><div class="owner-field"><label for="pfl-password">Password</label><div class="owner-input pfl-password"><svg class="owner-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><input id="pfl-password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required><button id="pfl-toggle" type="button" aria-controls="pfl-password" aria-pressed="false" aria-label="Show password"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path id="pfl-slash" d="M3 3l18 18" hidden/></svg></button></div></div><button class="profile-button" type="submit">Sign in</button></form><p id="auth-status" class="entry-note" role="status">Connecting to Firebase…</p><button id="staff-logout" type="button" hidden>Sign out</button><p class="law-note">For authorised Prevail Family Law personnel only. All client information must remain confidential.</p></section><footer class="owner-footer"><span>© 2026 Prevail Family Law</span><span>Privacy &amp; Confidentiality</span></footer></main>
 <section class="profile-page" id="staff-checklist" hidden>
  <h2>Legal Assistant Duties</h2>
  <p id="save-status" role="status"></p>
