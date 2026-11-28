@@ -190,10 +190,10 @@ onAuthStateChanged(auth, async user => {
     const admin = role === 'admin' && profile?.Active === true;
     if (current !== generation) return;
     const lawyerWorkspace = Boolean(employeePanel);
-    const allowedForWorkspace = role === 'solicitor' || admin || (!lawyerWorkspace && role === 'employee');
+    const allowedForWorkspace = lawyerWorkspace ? claims.role === 'solicitor' : (role === 'solicitor' || admin || role === 'employee');
     if (!allowedForWorkspace) {
       if (entryCard) entryCard.hidden = false;
-      showAuthError('This account does not have access to this workspace. Contact your Firebase administrator.');
+      showAuthError(lawyerWorkspace ? 'Access denied. This portal is reserved for the authorised owner.' : 'This account does not have access to this workspace. Contact your Firebase administrator.');
       window.prevailAuthScreen?.('error');
       return;
     }
