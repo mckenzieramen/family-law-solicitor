@@ -159,3 +159,9 @@ html body>header.site-header.site-header nav#public-navigation>a:not(.nav-cta) *
 html body>header.site-header.site-header nav#public-navigation>a:not(.nav-cta):is(:hover,:focus-visible,[aria-current]),html body:has(.client-home)>header.site-header.site-header:is(.is-scrolled,:not(.is-scrolled)) nav#public-navigation>a:not(.nav-cta):is(:hover,:focus-visible,[aria-current]){color:#79551d!important;}
 }
 @media(max-width:850px){html body>header.site-header.site-header nav#public-navigation:is(.is-open,[data-collapsed=false])>a:not(.nav-cta) *{color:inherit!important;text-shadow:none!important;opacity:1!important;}}
+
+/* Unified public navigation contrast, including secondary pages. */
+html body header.site-header.site-header nav#public-navigation.header-nav>a:not(.nav-cta),html body header.site-header.site-header nav#public-navigation.header-nav>a:not(.nav-cta) *{color:#202020!important;text-shadow:none!important;opacity:1!important}
+html body header.site-header.site-header nav#public-navigation.header-nav>a:not(.nav-cta):is(:hover,:focus-visible,[aria-current]){color:#79551d!important}
+html body header.site-header.site-header nav#public-navigation.header-nav>a.nav-cta{background:#d5ae67!important;color:#172b3a!important}
+@media(max-width:1000px){html body header.site-header.site-header nav#public-navigation:is(.is-open,[data-collapsed=false]):not([hidden]){background:#f8f5ef!important}}
