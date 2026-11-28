@@ -173,3 +173,7 @@ html body header.site-header.site-header nav#public-navigation.header-nav>a.nav-
 html body header.site-header.site-header nav#public-navigation#public-navigation a:not(.nav-cta),html body header.site-header.site-header nav#public-navigation#public-navigation a:not(.nav-cta) :is(span,strong,svg){color:#202020!important;-webkit-text-fill-color:#202020!important;text-shadow:none!important;opacity:1!important}
 html body header.site-header.site-header nav#public-navigation#public-navigation a.nav-cta,html body header.site-header.site-header nav#public-navigation#public-navigation a.nav-cta *{color:#172b3a!important;-webkit-text-fill-color:#172b3a!important;text-shadow:none!important}
 @media(max-width:850px){html body header.site-header.site-header nav#public-navigation#public-navigation:is(.is-open,[data-collapsed=false]):not([hidden]){background:#f8f5ef!important}}
+
+/* Flush public header against viewport top after removal of contact strip. */
+html body:has(>header.site-header #public-navigation){margin-top:0!important;padding-top:0!important}
+html body>header.site-header.site-header:has(#public-navigation),html body:has(.client-home)>header.site-header.site-header:is(.is-scrolled,:not(.is-scrolled)):has(#public-navigation){top:0!important;inset-block-start:0!important;margin-top:0!important;margin-block-start:0!important;translate:none!important}
