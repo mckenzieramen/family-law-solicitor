@@ -11,6 +11,11 @@
   const footer=form.querySelector('.consultation-footer');
   if(!fields||!calendar||!footer)return;
   mounted=form;
+  const iconPaths={person:'<circle cx="12" cy="7" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3z"/>',phone:'<path d="M5 3h4l2 5-3 2a14 14 0 0 0 6 6l2-3 5 2v4c0 5-18-1-18-14z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>',pin:'<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>',topic:'<path d="M12 3v17M5 21h14M3 7h18M6 7l-4 8h8L6 7Zm12 0-4 8h8l-4-8Z"/>',message:'<path d="M21 11a9 9 0 0 1-9 9H4l2-4a9 9 0 1 1 15-5Z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>'};
+  function fieldIcon(type){const el=document.createElement('span');el.className='prevail-field-icon';el.setAttribute('aria-hidden','true');el.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+iconPaths[type]+'</svg>';return el;}
+  const mapping={firstName:'person',lastName:'person',phone:'phone',email:'mail',postcode:'pin',newClient:'calendar',topic:'topic',message:'message'};
+  for(const [name,type] of Object.entries(mapping)){const input=fields.querySelector('[name="'+name+'"]');if(!input)continue;const wrap=document.createElement('span');wrap.className='prevail-icon-field';input.before(wrap);wrap.append(fieldIcon(type),input);}
+  const timesHeading=calendar.querySelector('.premium-times h3,.premium-times h4,.premium-times strong');if(timesHeading){timesHeading.prepend(fieldIcon('clock'));timesHeading.classList.add('prevail-time-heading');}
   const preferred=fields.querySelector('input[name="preferredTime"]');
   const timeLabel=preferred?.closest('label');
   if(timeLabel)timeLabel.hidden=true;
@@ -333,4 +338,14 @@ html body #consultation-form.booking-step-2 .premium-booking-footer{margin:4px 0
 (()=>{const style=document.createElement('style');style.textContent=`
 html body #consultation-form.booking-step-2 .premium-times{border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;padding:0!important;border-radius:0!important;width:100%!important}
 html body #consultation-form.booking-step-2 .premium-time-grid{border:0!important;box-shadow:none!important;background:transparent!important;padding:0!important}
+`;document.head.append(style)})();
+
+(()=>{const style=document.createElement('style');style.textContent=`
+#consultation-form .prevail-icon-field{position:relative;display:block;width:100%;min-width:0}
+#consultation-form .prevail-icon-field .prevail-field-icon{position:absolute;left:11px;top:12px;pointer-events:none;color:#52616a;display:flex;width:16px;height:16px;z-index:1}
+#consultation-form .prevail-field-icon svg{width:100%;height:100%;display:block}
+html body #consultation-form .consultation-fields .prevail-icon-field :is(input,select,textarea){width:100%!important;box-sizing:border-box!important;padding-left:36px!important;min-height:40px!important;font-size:16px!important}
+#consultation-form .prevail-time-heading{display:flex;align-items:center;gap:8px}
+#consultation-form .prevail-time-heading .prevail-field-icon{width:21px;height:21px;color:#a4814e;flex:none}
+html body .booking-workflow-dialog #consultation-form :is(.premium-next,.premium-back,.consultation-footer button[type=submit]){min-height:46px!important}
 `;document.head.append(style)})();
