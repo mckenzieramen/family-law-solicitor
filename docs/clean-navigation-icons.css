@@ -177,3 +177,12 @@ html body header.site-header.site-header nav#public-navigation#public-navigation
 /* Flush public header against viewport top after removal of contact strip. */
 html body:has(>header.site-header #public-navigation){margin-top:0!important;padding-top:0!important}
 html body>header.site-header.site-header:has(#public-navigation),html body:has(.client-home)>header.site-header.site-header:is(.is-scrolled,:not(.is-scrolled)):has(#public-navigation){top:0!important;inset-block-start:0!important;margin-top:0!important;margin-block-start:0!important;translate:none!important}
+
+/* Stable mobile header before deferred scripts execute */
+@media(max-width:850px){
+html body>header.site-header.site-header:is(.is-scrolled,:not(.is-scrolled)):has(#public-navigation),html body:has(.client-home)>header.site-header.site-header:is(.is-scrolled,:not(.is-scrolled)):has(#public-navigation){display:grid!important;grid-template-columns:48px minmax(0,1fr) 48px!important;align-items:center!important;gap:10px!important;padding:8px 14px!important;min-height:76px!important;background:#f8f5ee!important;background-image:none!important;box-shadow:none!important;backdrop-filter:none!important;transition:none!important;animation:none!important;transform:none!important;opacity:1!important}
+html body>header.site-header.site-header:has(#public-navigation)>.brand{grid-column:2!important;grid-row:1!important;justify-self:center!important;width:min(185px,100%)!important;background:transparent!important;box-shadow:none!important;transition:none!important}
+html body>header.site-header.site-header:has(#public-navigation)>.menu-toggle{grid-column:1!important;grid-row:1!important;width:48px!important;height:44px!important;border-radius:8px!important;color:#102a3a!important;background:#faf7ef!important;transition:none!important}
+html body .pfl-concierge{display:none!important;visibility:hidden!important;pointer-events:none!important}
+html body main{animation:none!important}
+}
