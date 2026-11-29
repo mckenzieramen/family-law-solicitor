@@ -257,7 +257,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#work-email .cor
     <div class="staff-sydney-clock"><span>Sydney</span><time id="staff-sydney-time"></time><span id="staff-sydney-date"></span></div>
     <span class="dashboard-avatar" aria-label="Staff profile">M</span>
     <div id="dashboard-session"></div><span id="dashboard-role" hidden></span>
-    <a id="staff-sample-link" href="?sample=1">View sample data</a>
+    <a id="staff-sample-link" hidden style="display:none" href="?sample=1">View sample data</a>
    </div>
   </header>
   <div id="staff-sample-banner" class="sample-workspace-strip" hidden><span>Sample data</span><p>Fictional records; changes reset when you reload.</p></div>
@@ -565,7 +565,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script type="module">
 const url = new URL(location.href);
 const status = document.getElementById('auth-status');
-const sampleMode = url.searchParams.get('sample') === '1';
+const sampleMode = false;
 if (sampleMode) {
   status.textContent = 'Opening the sample workspace…';
   try {
@@ -594,7 +594,7 @@ if (sampleMode) {
   }
 } else {
   try {
-    await import('../docs/admin/firebase-admin.js?v=auth-transition-60');
+    await import('../docs/admin/firebase-admin.js?v=outlook-live-2');
   } catch (error) {
     window.prevailAuthScreen?.('error');
     document.getElementById('staff-entry').hidden = false;

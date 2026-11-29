@@ -15,6 +15,7 @@ const app = initializeApp({
   appId: '1:900885902164:web:f50b1989df3fd972a1cec1'
 });
 const auth = getAuth(app);
+window.prevailOutlookToken = async () => { if (!auth.currentUser) throw new Error("Sign in required"); return auth.currentUser.getIdToken(); };
 const db = getFirestore(app);
 const storage = getStorage(app);
 const dutyGroups = [
@@ -215,12 +216,12 @@ onAuthStateChanged(auth, async user => {
       dashboardSession.append(logout);
       entryCard.hidden = true;
       const sampleUrl = new URL(location.href);
-      const sampleMode = sampleUrl.searchParams.get('sample') === '1';
+      const sampleMode = false;
       const sampleLink = document.getElementById('staff-sample-link');
       if (sampleMode) sampleUrl.searchParams.delete('sample');
       else sampleUrl.searchParams.set('sample', '1');
       sampleLink.href = sampleUrl.href;
-      sampleLink.textContent = sampleMode ? 'Back to live records' : 'View sample data';
+      sampleLink.hidden = true; sampleLink.style.display = 'none';
       document.getElementById('staff-sample-banner').hidden = !sampleMode;
       mountWorkflow(db, user.uid, sampleMode, user);
       if (admin || role === 'solicitor') mountInbox(db, sampleMode);
