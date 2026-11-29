@@ -21,7 +21,7 @@
   controls.innerHTML='<button type="button" class="premium-back" hidden>Back</button><button type="button" class="premium-next" disabled>Next</button>';
   footer.before(controls);
   const back=controls.querySelector('.premium-back'),next=controls.querySelector('.premium-next'),submit=footer.querySelector('button[type="submit"]');
-  if(submit)submit.textContent='Submit consultation request';
+  if(submit)submit.setAttribute('aria-label','Swipe to Finish');
   const review=document.createElement('div');review.className='premium-booking-review';review.hidden=true;
   footer.before(review);
   const originalContinue=calendar.querySelector('[data-continue]');
@@ -43,7 +43,7 @@
    if(changed){const scroller=form.closest('.consultation-frame-body');if(scroller)scroller.scrollTo({top:0,behavior:'auto'});}
    updateNextState();
    back.hidden=n===1;next.hidden=n===2;footer.hidden=n!==2;if(submit)submit.disabled=n!==2||!preferred?.value;
-   next.textContent='Continue to scheduling';
+   next.setAttribute('aria-label','Swipe to Schedule');
    for(const item of steps.children){
     const id=Number(item.dataset.step),completed=n===2&&id===1;
     if(id===n)item.setAttribute('aria-current','step');else item.removeAttribute('aria-current');item.classList.toggle('active',id===n);item.classList.toggle('completed',completed);item.classList.remove('completing');item.removeAttribute('aria-busy');
@@ -93,6 +93,19 @@
   const result=form.querySelector('#consultation-result');
   if(result){const observer=new MutationObserver(()=>{if(/Inquiry received/i.test(result.textContent||'')){document.querySelector('.booking-workflow-dialog')?.close();show(1);}});observer.observe(result,{childList:true,characterData:true,subtree:true});}
   form.addEventListener('prevail:booking-open',()=>{show(1);});
+  function slider(button,label){
+   if(!button)return;
+   button.classList.add('prevail-swipe');
+   button.innerHTML='<span class="swipe-thumb" aria-hidden="true">»</span><span class="swipe-label">'+label+'</span><span class="swipe-end" aria-hidden="true">»</span>';
+   let start=null,travel=0,allow=false;
+   const reset=()=>{start=null;button.style.setProperty('--swipe-x','0px');};
+   button.addEventListener('pointerdown',e=>{if(button.disabled||e.button!==0||!e.target.closest('.swipe-thumb'))return;start=e.clientX;travel=Math.max(1,button.clientWidth-54);button.setPointerCapture(e.pointerId);e.preventDefault();});
+   button.addEventListener('pointermove',e=>{if(start===null)return;button.style.setProperty('--swipe-x',Math.max(0,Math.min(travel,e.clientX-start))+'px');});
+   button.addEventListener('pointerup',e=>{if(start===null)return;const done=e.clientX-start>=travel*.8;reset();if(done&&!button.disabled){allow=true;button.click();allow=false;}});
+   button.addEventListener('pointercancel',reset);
+   button.addEventListener('click',e=>{if(!allow&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();}},true);
+  }
+  slider(next,'Swipe to Schedule');slider(submit,'Swipe to Finish');
   show(1);
  }
  new MutationObserver(()=>{if(document.querySelector('.client-home #consultation-form .premium-booking'))init();}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});
@@ -184,3 +197,14 @@ html body #consultation-form .premium-booking-footer{padding:6px 0!important;mar
 `;document.head.append(style)})();
 
 (()=>{const style=document.createElement('style');style.textContent='html body .booking-workflow-dialog .consultation-frame-body{overflow-x:hidden!important}';document.head.append(style)})();
+
+(()=>{const style=document.createElement('style');style.textContent=`
+html body #consultation-form button.prevail-swipe{position:relative!important;display:flex!important;justify-content:center!important;align-items:center!important;border:1px solid #b79a6b!important;border-radius:999px!important;height:52px!important;padding:0 48px!important;overflow:hidden!important;background:#102a3a!important;color:white!important;user-select:none!important}
+html body #consultation-form button.prevail-swipe[hidden]{display:none!important}
+html body #consultation-form button.prevail-swipe::after{display:none!important}
+html body #consultation-form .swipe-thumb{position:absolute;left:4px;top:4px;width:42px;height:42px;border-radius:50%;background:#fff;color:#102a3a;display:grid;place-items:center;font-size:30px;line-height:1;transform:translateX(var(--swipe-x,0px));touch-action:none;cursor:grab;z-index:2;box-shadow:0 2px 5px #0003}
+html body #consultation-form .swipe-end{position:absolute;right:16px;color:#d8bf99;font-size:24px}
+html body #consultation-form .swipe-label{font-size:14px;font-weight:600;white-space:nowrap}
+html body #consultation-form button.prevail-swipe:disabled{opacity:.55}
+html body #consultation-form .consultation-fields :is(input,select,textarea){border:1px solid #d4cbbf!important;border-radius:6px!important;padding:7px 10px!important;background:#fffdf9!important;font-size:16px!important}
+`;document.head.append(style)})();
