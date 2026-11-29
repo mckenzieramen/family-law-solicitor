@@ -31,6 +31,13 @@
       renderTimes();
       status.textContent=selectedDate&&selectedTime?'Requested: '+new Intl.DateTimeFormat('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(selectedDate+'T12:00:00Z'))+' at '+selectedTime+' (Sydney time). Awaiting firm confirmation.':'Select a date and time to include in your enquiry.';
     }
+    function notice(title,message){
+      const dialog=document.createElement('dialog');dialog.className='prevail-booked-notice';
+      const heading=document.createElement('h3');heading.textContent=title;
+      const detail=document.createElement('p');detail.textContent=message;
+      const close=document.createElement('button');close.type='button';close.textContent='Okay';close.addEventListener('click',()=>dialog.close());
+      dialog.append(heading,detail,close);document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();
+    }
     function renderDays(){
       monthEl.textContent=monthLabel(year,month);days.replaceChildren();
       shell.querySelector('[data-prev]').disabled=year===part('year')&&month===part('month');
@@ -38,9 +45,9 @@
       const count=new Date(Date.UTC(year,month,0)).getUTCDate();
       for(let i=0;i<first;i++){const blank=document.createElement('span');blank.className='premium-blank';days.append(blank);}
       for(let day=1;day<=count;day++){
-        const value=iso(year,month,day),button=document.createElement('button');button.type='button';button.textContent=day;const full=options.every(t=>isBooked(value,t));button.disabled=value<today||full;button.setAttribute('aria-label',value);button.setAttribute('aria-pressed',String(value===selectedDate));
-        button.dataset.state=full?'booked':button.disabled?'unavailable':'requestable';if(full){button.title='Fully booked';button.setAttribute('aria-label',value+' fully booked');}
-        button.addEventListener('click',()=>{selectedDate=value;selectedTime='';renderDays();sync();});
+        const value=iso(year,month,day),button=document.createElement('button');button.type='button';button.textContent=day;const full=options.every(t=>isBooked(value,t));button.disabled=value<today&&!full;button.setAttribute('aria-label',value);button.setAttribute('aria-pressed',String(value===selectedDate));
+        button.dataset.state=full?'booked':button.disabled?'unavailable':'requestable';if(full){button.setAttribute('aria-disabled','true');button.title='Fully booked';button.setAttribute('aria-label',value+' fully booked');}
+        button.addEventListener('click',()=>{if(full){notice('Fully Booked','Please select another date.');return;}selectedDate=value;selectedTime='';renderDays();sync();});
         days.append(button);
       }
     }
@@ -52,12 +59,12 @@
         button.type='button';
         button.textContent=new Intl.DateTimeFormat('en-AU',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'UTC'}).format(new Date('2026-01-01T'+time+':00Z'));
         const occupied=!!fullDate&&isBooked(fullDate,time);
-        button.disabled=!fullDate||occupied;
+        button.disabled=!fullDate;if(occupied)button.setAttribute('aria-disabled','true');
         button.dataset.state=!fullDate?'unavailable':occupied?'booked':'requestable';
         button.setAttribute('aria-label',button.textContent+(occupied?' booked':!fullDate?' select a date first':' open for request'));
         button.setAttribute('aria-pressed',String(!occupied&&selectedTime===time));
         button.title=occupied?'Already booked':!fullDate?'Select a date first':'Request this time; confirmation required';
-        button.addEventListener('click',()=>{if(occupied)return;selectedTime=time;sync();});
+        button.addEventListener('click',()=>{if(occupied){notice('Already Booked','Please select another time.');return;}selectedTime=time;sync();});
         times.append(button);
       }
     }
@@ -77,3 +84,5 @@
   new MutationObserver(init).observe(document.getElementById('app')||document.body,{childList:true});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
+
+(()=>{const style=document.createElement('style');style.textContent='.prevail-booked-notice{width:min(340px,calc(100vw - 32px));border:1px solid #e7b0b0;border-radius:16px;padding:24px;background:#fffaf7;color:#102a3a;text-align:center;box-shadow:0 16px 50px #0002}.prevail-booked-notice::backdrop{background:#102a3a55}.prevail-booked-notice h3{color:#a92323;font:600 24px Georgia,serif;margin:0 0 10px}.prevail-booked-notice p{font:14px/1.5 system-ui;margin:0 0 20px}.prevail-booked-notice button{background:#102a3a;color:white;border:0;border-radius:7px;padding:11px 28px;cursor:pointer}.premium-booking button[data-state="booked"]{pointer-events:auto!important;cursor:pointer!important;background:#f9dddd!important;color:#a92323!important}';document.head.append(style)})();
