@@ -121,7 +121,7 @@
   submit?.addEventListener('click',e=>{e.preventDefault();if(step!==2||transitioning||form.dataset.sending==='1')return;if(!preferred?.value){const hint=calendar.querySelector('.prevail-time-hint');if(hint){hint.textContent='Please select a date and preferred time first.';hint.style.color='#a92323';}return;}if(!form.checkValidity()){show(1);form.reportValidity();return;}form.requestSubmit(submit);});
   form.addEventListener('submit',e=>{if(step!==2||!preferred?.value||!validateDetails()){e.preventDefault();e.stopImmediatePropagation();if(step!==2)show(1);}},true);
   const result=form.querySelector('#consultation-result');
-  if(result){const observer=new MutationObserver(()=>{if(/Inquiry received/i.test(result.textContent||'')){document.querySelector('.booking-workflow-dialog')?.close();show(1);}});observer.observe(result,{childList:true,characterData:true,subtree:true});}
+  if(result){const observer=new MutationObserver(()=>{if(/Inquiry received/i.test(result.textContent||'')){show(1);}});observer.observe(result,{childList:true,characterData:true,subtree:true});}
   form.addEventListener('prevail:booking-open',()=>{show(1);});
   function slider(button,label){
    if(!button)return;
