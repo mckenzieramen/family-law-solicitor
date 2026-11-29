@@ -7,7 +7,7 @@
   const parts=new Intl.DateTimeFormat('en-AU',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
   const part=k=>Number(parts.find(p=>p.type===k)?.value);
   const today=iso(part('year'),part('month'),part('day'));
-  const options=['09:00','10:00','11:00','13:00','14:00','15:00','16:00'];
+  const options=Array.from({length:18},(_,i)=>{const m=510+i*30;return pad(Math.floor(m/60))+':'+pad(m%60);});
   const monthLabel=(y,m)=>new Intl.DateTimeFormat('en-AU',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(y,m-1,1)));
   let currentForm=null;
   function setup(form){
@@ -16,7 +16,7 @@
     if(!input)return;
     form.dataset.premiumCalendar='true';
     const shell=document.createElement('section');shell.className='premium-booking';shell.setAttribute('aria-label','Preferred consultation date and time');
-    shell.innerHTML='<div class="premium-booking-head"><span class="premium-booking-head-icon" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15h2m4 0h2"/></svg></span><div><strong>Preferred consultation time</strong><small>Choose a preferred date and time · Sydney local time</small></div></div><div class="premium-booking-grid"><div class="premium-calendar"><div class="premium-calendar-header"><button type="button" data-prev aria-label="Previous month">‹</button><strong data-month></strong><button type="button" data-next aria-label="Next month">›</button></div><div class="premium-calendar-weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div class="premium-calendar-days" data-days></div></div><div class="premium-times"><strong>Preferred time</strong><p>These are suggested enquiry times, not confirmed available appointments.</p><div class="premium-time-grid" data-times></div><p class="premium-booking-status" data-status aria-live="polite">Select a date and time to include in your enquiry.</p></div></div><div class="premium-booking-footer"><small>Appointment requests are subject to confirmation by the firm.</small><button type="button" data-continue>Continue to your details →</button></div>';
+    shell.innerHTML='<div class="premium-booking-head"><span class="premium-booking-head-icon" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15h2m4 0h2"/></svg></span><div><strong>Preferred consultation time</strong><small>8:30 AM – 5:30 PM · Sydney local time</small></div></div><div class="premium-booking-grid"><div class="premium-calendar"><div class="premium-calendar-header"><button type="button" data-prev aria-label="Previous month">‹</button><strong data-month></strong><button type="button" data-next aria-label="Next month">›</button></div><div class="premium-calendar-weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div class="premium-calendar-days" data-days></div></div><div class="premium-times"><strong>Preferred time</strong><p>These are suggested enquiry times, not confirmed available appointments.</p><div class="premium-time-grid" data-times></div><p class="premium-booking-status" data-status aria-live="polite">Select a date and time to include in your enquiry.</p></div></div><div class="premium-booking-footer"><small>Appointment requests are subject to confirmation by the firm.</small><button type="button" data-continue>Continue to your details →</button></div>';
     const fields=form.querySelector('.consultation-fields');
     if(!fields)return;fields.before(shell);
     let year=part('year'),month=part('month'),selectedDate=today,selectedTime='';
@@ -38,8 +38,8 @@
       const count=new Date(Date.UTC(year,month,0)).getUTCDate();
       for(let i=0;i<first;i++){const blank=document.createElement('span');blank.className='premium-blank';days.append(blank);}
       for(let day=1;day<=count;day++){
-        const value=iso(year,month,day),button=document.createElement('button');button.type='button';button.textContent=day;button.disabled=value<today;button.setAttribute('aria-label',value);button.setAttribute('aria-pressed',String(value===selectedDate));
-        button.dataset.state=button.disabled?'unavailable':'requestable';
+        const value=iso(year,month,day),button=document.createElement('button');button.type='button';button.textContent=day;const full=options.every(t=>isBooked(value,t));button.disabled=value<today||full;button.setAttribute('aria-label',value);button.setAttribute('aria-pressed',String(value===selectedDate));
+        button.dataset.state=full?'booked':button.disabled?'unavailable':'requestable';if(full){button.title='Fully booked';button.setAttribute('aria-label',value+' fully booked');}
         button.addEventListener('click',()=>{selectedDate=value;selectedTime='';renderDays();sync();});
         days.append(button);
       }
