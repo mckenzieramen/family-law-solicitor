@@ -14,8 +14,8 @@
   const preferred=fields.querySelector('input[name="preferredTime"]');
   const timeLabel=preferred?.closest('label');
   if(timeLabel)timeLabel.hidden=true;
-  const steps=document.createElement('div');steps.className='premium-booking-steps';
-  steps.innerHTML='<span data-step="1"><b>01</b><span>Your information</span></span><span data-step="2"><b>02</b><span>Date & time</span></span>';
+  const steps=document.createElement('div');steps.className='prevail-reference-progress';
+  steps.innerHTML='<span data-step="1"><b>01</b><span>Your Information</span></span><span data-step="2"><b>02</b><span>Date &amp; Time</span></span>';
   const heading=form.querySelector('h3');heading?.before(steps);
   const controls=document.createElement('div');controls.className='premium-booking-navigation';
   controls.innerHTML='<button type="button" class="premium-back" hidden>Back</button><button type="button" class="premium-next" disabled>Next</button>';
@@ -242,4 +242,17 @@ html body .booking-workflow-dialog #consultation-form .premium-booking-steps>spa
 html body .booking-workflow-dialog #consultation-form .premium-booking-steps>span[data-step] b{display:grid!important;place-items:center!important;width:36px!important;height:36px!important;margin:0!important;border-radius:50%!important;background:#faf7f2!important;color:#102a3a!important;border:1px solid #d6c8b4!important;box-sizing:border-box!important}
 html body .booking-workflow-dialog #consultation-form .premium-booking-steps>span.active b{background:#102a3a!important;color:white!important;border-color:#102a3a!important}
 html body .booking-workflow-dialog #consultation-form .premium-booking-steps>span[data-step]>span{font:500 12px/1.3 system-ui!important;white-space:nowrap!important}
+`;document.head.append(style)})();
+
+(()=>{const style=document.createElement('style');style.textContent=`
+#consultation-form .prevail-reference-progress{display:grid!important;grid-template-columns:1fr 1fr!important;position:relative;width:min(320px,100%);margin:12px auto 20px;padding:0;direction:ltr;isolation:isolate}
+#consultation-form .prevail-reference-progress::before{content:"";position:absolute;left:25%;right:25%;top:18px;height:2px;background:linear-gradient(to right,#102a3a 50%,#d6c8b4 50%);z-index:-1}
+#consultation-form.booking-step-2 .prevail-reference-progress::before{background:linear-gradient(to right,#b08b49 50%,#102a3a 50%)}
+#consultation-form .prevail-reference-progress>span{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font:500 12px/1.4 system-ui;color:#102a3a}
+#consultation-form .prevail-reference-progress>span[data-step="1"]{grid-area:1/1}
+#consultation-form .prevail-reference-progress>span[data-step="2"]{grid-area:1/2}
+#consultation-form .prevail-reference-progress b{display:grid;place-items:center;width:36px;height:36px;box-sizing:border-box;border:1px solid #d6c8b4;border-radius:50%;background:#faf7f2;color:#102a3a;font:600 13px system-ui}
+#consultation-form .prevail-reference-progress .active b{background:#102a3a;color:white;border-color:#102a3a}
+#consultation-form .prevail-reference-progress .active>span{font-weight:700}
+#consultation-form .prevail-reference-progress .completed b{border-color:#b08b49;color:#a4814e}
 `;document.head.append(style)})();
