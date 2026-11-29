@@ -841,10 +841,7 @@ if(staffMode==='admin'){tab='Legal Assistant Duties';workspace();}
   const form=pageContent?.querySelector('#consultation-form');
   const draft=form&&!form.dataset.sending&&([...form.querySelectorAll('input:not([name="preferredTime"]),textarea')].some(el=>el.value.trim())||form.classList.contains('booking-step-2'));
   reminder.hidden=true;
-  document.querySelectorAll('[data-booking-flip]').forEach(el=>{el.textContent=el.dataset.bookingFlip;delete el.dataset.bookingFlip;el.classList.remove('booking-flip');});
-  if(draft){document.querySelectorAll(selectors).forEach(el=>{if(!/book a consultation/i.test(el.textContent))return;el.dataset.bookingFlip=el.textContent;el.textContent='Complete your booking now';el.classList.add('booking-flip');});}
-  document.querySelector('.prevail-hero-resume')?.remove();
-  if(draft){const heading=document.querySelector('#hero-title');if(heading){const resume=document.createElement('button');resume.type='button';resume.className='prevail-hero-resume';resume.textContent='Complete Your Booking Now →';resume.addEventListener('click',()=>openBooking(resume));heading.before(resume);}}
+  document.querySelectorAll('.site-header .nav-cta').forEach(el=>{if(!el.dataset.originalBookingHtml)el.dataset.originalBookingHtml=el.innerHTML;el.innerHTML=el.dataset.originalBookingHtml;el.classList.remove('booking-flip');if(draft){const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode()){if(/book a consultation/i.test(node.nodeValue))node.nodeValue=node.nodeValue.replace(/book a consultation/i,'Complete Your Booking Now');}void el.offsetWidth;el.classList.add('booking-flip');}});
   if (anchor && pageContent) anchor.replaceWith(pageContent);
   body.replaceChildren();
   anchor = null;
