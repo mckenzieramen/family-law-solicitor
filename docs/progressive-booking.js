@@ -356,3 +356,5 @@ html body .booking-workflow-dialog #consultation-form .consultation-fields label
 html body .booking-workflow-dialog #consultation-form .consultation-fields label>span:not(.prevail-icon-field){font-weight:700!important}
 html body .booking-workflow-dialog #consultation-form .consultation-fields :is(input,select,textarea){font-weight:400!important;font-size:16px!important}
 `;document.head.append(style)})();
+
+(()=>{const style=document.createElement('style');style.textContent='html body .booking-workflow-dialog #consultation-form .consultation-fields label:has(textarea[name="message"]){grid-column:1/-1!important}html body .booking-workflow-dialog #consultation-form .consultation-fields .prevail-icon-field textarea[name="message"]{height:88px!important;min-height:88px!important;width:100%!important;resize:vertical!important;max-height:180px!important}';document.head.append(style)})();
