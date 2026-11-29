@@ -44,7 +44,7 @@ document.addEventListener('submit', async event => {
   const consultation = form.id === 'consultation-form';
   const output = document.getElementById(consultation ? 'consultation-result' : 'support-result');
   const button = form.querySelector('button[type=submit]');
-  if (button.disabled) return;
+  if (form.dataset.sending === '1') return;
   const data = new FormData(form);
   const value = name => String(data.get(name) ?? '').trim();
   const message = value('message');
@@ -52,6 +52,8 @@ document.addEventListener('submit', async event => {
     output.textContent = 'Please fill in the required fields.';
     return;
   }
+  if (consultation && (!value('preferredTime') || !form.classList.contains('booking-step-2') || !form.checkValidity())) { output.textContent='Please complete your information and select a preferred time.'; return; }
+  form.dataset.sending='1';
   button.disabled = true;
   output.textContent = 'Sending…';
   try {
@@ -74,8 +76,10 @@ document.addEventListener('submit', async event => {
       if (dialog) {
         const referenceLabel=dialog.querySelector('[data-reference]');
         if(referenceLabel)referenceLabel.textContent=reference.id;
-        document.querySelector('.booking-workflow-dialog')?.close();
-        dialog.showModal();
+        const booking=form.closest('dialog');
+        document.body.append(dialog);
+        if(booking?.open)booking.close();
+        if(!dialog.open)dialog.showModal();
       }
     }
     if (!consultation) {
@@ -93,12 +97,13 @@ document.addEventListener('submit', async event => {
       ? 'Connection problem. Your enquiry was not confirmed. Please try again.'
       : 'Could not send your enquiry. Please try again or contact the firm directly.';
   } finally {
+    delete form.dataset.sending;
     button.disabled = false;
   }
 }, true);
 
 function enableForms() {
-  for (const button of document.querySelectorAll('#consultation-form .consultation-footer button[type=submit], #support-form button[type=submit]')) button.disabled = false;
+  for (const button of document.querySelectorAll('#consultation-form .consultation-footer button[type=submit], #support-form button[type=submit]')) if(button.form?.dataset.sending!=='1') button.disabled = false;
 }
 new MutationObserver(enableForms).observe(root, {childList:true});
 enableForms();
