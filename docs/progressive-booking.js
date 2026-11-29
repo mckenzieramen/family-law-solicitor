@@ -21,7 +21,7 @@
   controls.innerHTML='<button type="button" class="premium-back" hidden>Back</button><button type="button" class="premium-next" disabled>Next</button>';
   footer.before(controls);
   const back=controls.querySelector('.premium-back'),next=controls.querySelector('.premium-next'),submit=footer.querySelector('button[type="submit"]');
-  if(submit)submit.setAttribute('aria-label','Swipe to Finish');
+  if(submit){submit.textContent='Finish';submit.setAttribute('aria-label','Finish');}
   const review=document.createElement('div');review.className='premium-booking-review';review.hidden=true;
   footer.before(review);
   const originalContinue=calendar.querySelector('[data-continue]');
@@ -105,7 +105,7 @@
    button.addEventListener('pointercancel',reset);
    button.addEventListener('click',e=>{if(!allow&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();}},true);
   }
-  slider(next,'Swipe to Schedule');slider(submit,'Swipe to Finish');
+  slider(next,'Swipe to Schedule');
   show(1);
  }
  new MutationObserver(()=>{if(document.querySelector('.client-home #consultation-form .premium-booking'))init();}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});
