@@ -40,7 +40,7 @@
   function show(n){
    const changed=n!==step;
    step=n;if(heading)heading.textContent=n===1?'Your information':'Choose your preferred time';form.classList.toggle('booking-step-2',n===2);fields.hidden=n!==1;calendar.hidden=n!==2;review.hidden=n!==3;
-   if(changed){const scroller=form.closest('.consultation-frame-body');if(scroller)scroller.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+   if(changed){const scroller=form.closest('.consultation-frame-body');if(scroller)scroller.scrollTo({top:0,behavior:'auto'});}
    updateNextState();
    back.hidden=n===1;next.hidden=n===2;footer.hidden=n!==2;if(submit)submit.disabled=n!==2||!preferred?.value;
    next.textContent='Continue to scheduling';
@@ -51,7 +51,7 @@
    }
    if(changed && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     const panel=n===1?fields:n===2?calendar:review;
-    panel.animate?.([{opacity:.86,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:260,easing:'cubic-bezier(.2,.75,.25,1)'});
+    panel.animate?.([{opacity:0,transform:n===2?'translateX(48px)':'translateX(-48px)'},{opacity:1,transform:'translateX(0)'}],{duration:340,easing:'cubic-bezier(.22,.8,.25,1)'});
    }
    if(n===3){
     const data=new FormData(form),v=k=>String(data.get(k)||'').trim();
@@ -82,13 +82,13 @@
    for(const field of required){if(!field.reportValidity())return false;}
    return true;
   }
-  function advance(to){if(!transitioning)show(to);}
+  function advance(to){if(transitioning||to===step)return;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){show(to);return;}const panel=step===1?fields:calendar;if(!panel.animate){show(to);return;}transitioning=true;updateNextState();const motion=panel.animate([{opacity:1,transform:'translateX(0)'},{opacity:0,transform:to===2?'translateX(-48px)':'translateX(48px)'}],{duration:180,easing:'ease-in'});motion.finished.catch(()=>{}).then(()=>{transitioning=false;show(to);});}
   next.addEventListener('click',()=>{
    if(transitioning)return;
    if(step===1){if(!validateDetails())return;advance(2);}
    else if(step===2){if(!preferred.value){const status=calendar.querySelector('[data-status]');if(status)status.textContent='Please select a preferred date and time before continuing.';return;}advance(1);}
   });
-  back.addEventListener('click',()=>{if(!transitioning)show(1);});
+  back.addEventListener('click',()=>advance(1));
   form.addEventListener('submit',e=>{if(step!==2||!preferred?.value||!validateDetails()){e.preventDefault();e.stopImmediatePropagation();if(step!==2)show(1);}},true);
   const result=form.querySelector('#consultation-result');
   if(result){const observer=new MutationObserver(()=>{if(/Inquiry received/i.test(result.textContent||'')){document.querySelector('.booking-workflow-dialog')?.close();show(1);}});observer.observe(result,{childList:true,characterData:true,subtree:true});}
@@ -182,3 +182,5 @@ html body #consultation-form .premium-booking-status{font-size:12px!important;li
 html body #consultation-form .premium-booking-footer{padding:6px 0!important;margin:0!important}
 @media(max-width:600px){html body #consultation-form h3{font-size:23px!important;margin-bottom:12px!important}html body #consultation-form .consultation-fields:not([hidden]){gap:8px 12px!important}html body #consultation-form .premium-booking-steps{margin-bottom:12px!important}html body #consultation-form .premium-calendar-days button{min-height:30px!important}html body #consultation-form .premium-time-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 `;document.head.append(style)})();
+
+(()=>{const style=document.createElement('style');style.textContent='html body .booking-workflow-dialog .consultation-frame-body{overflow-x:hidden!important}';document.head.append(style)})();
