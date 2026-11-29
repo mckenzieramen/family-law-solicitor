@@ -16,7 +16,7 @@
   if(timeLabel)timeLabel.hidden=true;
   const steps=document.createElement('div');steps.className='premium-booking-steps';
   steps.innerHTML='<span data-step="1"><b>01</b><span>Your information</span></span><span data-step="2"><b>02</b><span>Date & time</span></span>';
-  form.querySelector('h3')?.after(steps);
+  const heading=form.querySelector('h3');heading?.before(steps);
   const controls=document.createElement('div');controls.className='premium-booking-navigation';
   controls.innerHTML='<button type="button" class="premium-back" hidden>Back</button><button type="button" class="premium-next" disabled>Next</button>';
   footer.before(controls);
@@ -39,14 +39,14 @@
   fields.addEventListener('change',updateNextState);
   function show(n){
    const changed=n!==step;
-   step=n;form.classList.toggle('booking-step-2',n===2);fields.hidden=n!==1;calendar.hidden=n!==2;review.hidden=n!==3;
+   step=n;if(heading)heading.textContent=n===1?'Your information':'Choose your preferred time';form.classList.toggle('booking-step-2',n===2);fields.hidden=n!==1;calendar.hidden=n!==2;review.hidden=n!==3;
    if(changed){const scroller=form.closest('.consultation-frame-body');if(scroller)scroller.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
    updateNextState();
    back.hidden=n===1;next.hidden=n===2;footer.hidden=n!==2;if(submit)submit.disabled=n!==2||!preferred?.value;
    next.textContent='Continue to scheduling';
    for(const item of steps.children){
     const id=Number(item.dataset.step),completed=n===2&&id===1;
-    item.classList.toggle('active',id===n);item.classList.toggle('completed',completed);item.classList.remove('completing');item.removeAttribute('aria-busy');
+    if(id===n)item.setAttribute('aria-current','step');else item.removeAttribute('aria-current');item.classList.toggle('active',id===n);item.classList.toggle('completed',completed);item.classList.remove('completing');item.removeAttribute('aria-busy');
     const badge=item.querySelector('b');if(badge){if(!badge.dataset.number)badge.dataset.number=badge.textContent;badge.textContent=completed?'✓':badge.dataset.number;}
    }
    if(changed && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -159,4 +159,26 @@ html body #consultation-form .premium-next::after{content:"";width:9px;height:9p
 html body #consultation-form .premium-next:not(:disabled):hover{background:#234557!important}
 html body #consultation-form .premium-next[hidden],html body #consultation-form [hidden]{display:none!important}
 @media(max-width:600px){html body .booking-workflow-dialog{width:calc(100vw - 12px)!important;max-height:calc(100dvh - 12px)!important}html body .booking-workflow-dialog .consultation-frame-top{padding:10px 14px!important}html body .booking-workflow-dialog .consultation-frame-body{padding:10px 14px!important;max-height:calc(100dvh - 70px)!important}html body #consultation-form .consultation-fields:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px 12px!important}html body #consultation-form .consultation-fields :is(input,select,textarea){font-size:16px!important}html body #consultation-form .consultation-message{grid-column:1/-1!important}html body #consultation-form h3{font-size:23px!important}}
+`;document.head.append(style)})();
+
+(()=>{const style=document.createElement('style');style.textContent=`
+html body .booking-workflow-dialog .consultation-frame-top{border-bottom:1px solid #e7dfd3!important}
+html body #consultation-form .premium-booking-steps{margin:0 0 18px!important;gap:16px!important}
+html body #consultation-form .premium-booking-steps>span{border-bottom:1px solid #ded5c7!important;padding:0 0 9px!important}
+html body #consultation-form .premium-booking-steps>span.active{border-bottom:2px solid #a4814e!important}
+html body #consultation-form .premium-booking-steps>span.active b{background:#102a3a!important;color:white!important}
+html body #consultation-form h3{font:400 27px/1.15 Georgia,serif!important;letter-spacing:-.025em!important;margin:0 0 16px!important}
+html body #consultation-form .consultation-fields:not([hidden]){gap:12px 20px!important}
+html body #consultation-form .consultation-fields label{font-weight:500!important;letter-spacing:.015em!important}
+html body #consultation-form .consultation-message{grid-column:1/-1!important}
+html body #consultation-form .premium-next,html body #consultation-form button[type=submit]{min-height:48px!important;border-radius:6px!important;font-weight:600!important;letter-spacing:.01em!important}
+html body #consultation-form .premium-next:focus-visible,html body #consultation-form button[type=submit]:focus-visible{outline:2px solid #a4814e!important;outline-offset:3px!important}
+html body #consultation-form .premium-back{background:transparent!important;color:#102a3a!important;border:1px solid #d8cebd!important;border-radius:6px!important;padding:9px 16px!important}
+html body #consultation-form .premium-booking-head{padding:0!important;margin:0 0 10px!important;background:transparent!important;border:0!important}
+html body #consultation-form .premium-booking-grid{gap:12px!important}
+html body #consultation-form :is(.premium-calendar,.premium-times){padding:10px!important;border-radius:8px!important}
+html body #consultation-form :is(.premium-calendar-days,.premium-time-grid) button{min-height:34px!important;border-radius:5px!important}
+html body #consultation-form .premium-booking-status{font-size:12px!important;line-height:1.4!important}
+html body #consultation-form .premium-booking-footer{padding:6px 0!important;margin:0!important}
+@media(max-width:600px){html body #consultation-form h3{font-size:23px!important;margin-bottom:12px!important}html body #consultation-form .consultation-fields:not([hidden]){gap:8px 12px!important}html body #consultation-form .premium-booking-steps{margin-bottom:12px!important}html body #consultation-form .premium-calendar-days button{min-height:30px!important}html body #consultation-form .premium-time-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 `;document.head.append(style)})();
