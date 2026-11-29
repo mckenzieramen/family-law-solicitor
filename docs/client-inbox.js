@@ -78,7 +78,12 @@ document.addEventListener('submit', async event => {
         if(referenceLabel)referenceLabel.textContent=reference.id;
         const booking=form.closest('dialog');
         document.body.append(dialog);
-        if(booking?.open)booking.close();
+        const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if(booking?.open){
+          if(!reduced)await booking.animate([{opacity:1,scale:'1'},{opacity:0,scale:'.97'}],{duration:240,easing:'ease-in',fill:'forwards'}).finished.catch(()=>{});
+          if(booking.open)booking.close();
+          booking.getAnimations().forEach(a=>a.cancel());
+        }
         if(!dialog.open)dialog.showModal();
       }
     }
