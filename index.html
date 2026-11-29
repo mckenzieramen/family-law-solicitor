@@ -109,9 +109,9 @@ html body .client-home .hero-grid.hero-video-hero ::selection{background:#f0cb86
 <link rel="stylesheet" href="premium-burgundy.css?v=2">
 <link rel="stylesheet" href="premium-experience.css?v=1">
 <link rel="stylesheet" href="editorial-redesign.css?v=1">
-<link rel="stylesheet" href="booking-journey.css?v=1">
+<link rel="stylesheet" href="/docs/booking-journey.css?v=1">
 <link rel="stylesheet" href="approved-visual.css?v=smooth-nav-7">
-<link rel="stylesheet" href="progressive-booking.css?v=calendar-steps-motion-1">
+<link rel="stylesheet" href="/docs/progressive-booking.css?v=calendar-steps-motion-1">
 <link rel="stylesheet" href="top-contact.css?v=2">
 <style>
 .client-home .client-band .profile-location{--profile-gap:18px;gap:var(--profile-gap);align-items:stretch}
@@ -780,7 +780,7 @@ if(staffMode==='admin'){tab='Legal Assistant Duties';workspace();}
 <script src="navigation.js?v=dedupe-hero-13" defer></script>
 <script src="premium-experience.js?v=2" defer></script>
 <script src="/docs/booking-journey.js?v=business-hours-10" defer></script>
-<script src="/docs/progressive-booking.js?v=reference-premium-10" defer></script>
+<script src="/docs/progressive-booking.js?v=reference-modal-11" defer></script>
 <script src="top-contact.js?v=1" defer></script>
 <script>
 (() => {
@@ -822,7 +822,7 @@ if(staffMode==='admin'){tab='Legal Assistant Duties';workspace();}
 (() => {
  const selectors = '.client-home a[href="#contact"], .site-header .header-nav a.nav-cta';
  const modal = document.createElement('dialog');
- modal.className = 'consultation-frame-dialog';
+ modal.className = 'consultation-frame-dialog booking-workflow-dialog';
  modal.setAttribute('aria-labelledby', 'consultation-dialog-title');
  modal.innerHTML = '<div class="consultation-frame-top"><strong id="consultation-dialog-title">Book a Consultation</strong><button type="button" aria-label="Close booking dialog" class="consultation-frame-close">×</button></div><div class="consultation-frame-body"></div>';
  const body = modal.querySelector('.consultation-frame-body');
@@ -859,13 +859,7 @@ if(staffMode==='admin'){tab='Legal Assistant Duties';workspace();}
   body.replaceChildren(wrapper);
   modal.showModal();
   body.scrollTop = 0;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  wrapper.inert=true;
-  const intro=document.createElement('div');intro.className='booking-intro-motion';intro.setAttribute('role','status');
-  intro.innerHTML="<style>@keyframes matterBalance{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}@keyframes matterProgress{from{transform:translateX(-100%)}to{transform:translateX(300%)}}.matter-balance{transform-origin:32px 16px;animation:matterBalance 1.8s ease-in-out infinite}.matter-progress{animation:matterProgress 1.3s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.matter-balance,.matter-progress{animation:none}}</style><div role=\"status\" style=\"min-height:260px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px\"><svg aria-hidden=\"true\" width=\"62\" height=\"62\" viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"#a47b36\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M32 8V53M20 55H44\"/><circle cx=\"32\" cy=\"7\" r=\"2\"/><g class=\"matter-balance\"><path d=\"M10 16H54M13 16L4 38H22L13 16ZM51 16L42 38H60L51 16Z\"/><path d=\"M4 38Q13 49 22 38M42 38Q51 49 60 38\"/></g></svg><div style=\"font:17px Georgia;letter-spacing:2px\">PREVAIL</div><div style=\"font:10px Georgia;letter-spacing:3px\">FAMILY LAW</div><div style=\"width:85px;height:2px;background:#e7dcc9;overflow:hidden;margin-top:8px\"><div class=\"matter-progress\" style=\"width:35%;height:100%;background:#a47b36\"></div></div><div style=\"font-size:11px;color:#a47b36\">Preparing your consultation...</div></div>";
-  body.append(intro);
-  for(let i=0;i<38;i++){const p=document.createElement('i');p.style.background=['#d5ae67','#f4d99d','#102438','#7899ad'][i%4];intro.append(p);const a=i*2.39996,d=70+Math.random()*180;p.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+Math.cos(a)*d+'px,'+(Math.sin(a)*d+70)+'px) rotate(300deg)',opacity:0}],{duration:750+Math.random()*350,easing:'ease-out',fill:'forwards'});}
-  introTimer=setTimeout(()=>{intro.classList.add('is-leaving');wrapper.inert=false;introTimer=setTimeout(()=>intro.remove(),350)},1800);
+  wrapper.querySelector('#consultation-form')?.dispatchEvent(new Event('prevail:booking-open'));
  }
  document.addEventListener('click',event=>{const link=event.target.closest(selectors);if(!link||modal.open)return;if(!document.querySelector('#app .client-home > section#contact'))return;event.preventDefault();openBooking(link)},true);
  function fromOtherPage(){if(new URLSearchParams(location.search).get('booking')!=='1')return;if(!document.querySelector('#app .client-home > section#contact'))return;const topic=new URLSearchParams(location.search).get('topic');const select=document.getElementById('sample-topic');if(select&&Array.from(select.options).some(o=>o.value===topic)){select.value=topic;select.dispatchEvent(new Event('change',{bubbles:true}))}history.replaceState(history.state,'',location.pathname);openBooking(null)}
