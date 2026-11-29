@@ -208,3 +208,26 @@ html body #consultation-form .swipe-label{font-size:14px;font-weight:600;white-s
 html body #consultation-form button.prevail-swipe:disabled{opacity:.55}
 html body #consultation-form .consultation-fields :is(input,select,textarea){border:1px solid #d4cbbf!important;border-radius:6px!important;padding:7px 10px!important;background:#fffdf9!important;font-size:16px!important}
 `;document.head.append(style)})();
+
+(()=>{const style=document.createElement('style');style.textContent=`
+html body .booking-workflow-dialog{width:min(540px,calc(100vw - 20px))!important;border-radius:24px!important;background:#faf7f2!important}
+html body .booking-workflow-dialog .consultation-frame-top{position:relative!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;border:0!important;padding:16px 24px 8px!important;gap:8px!important}
+html body .booking-workflow-dialog .consultation-frame-top::before{content:"PREVAIL FAMILY LAW";font:600 10px/1.2 system-ui;letter-spacing:.28em;color:#102a3a}
+html body .booking-workflow-dialog .consultation-frame-top strong{font:600 30px/1.15 Georgia,serif!important}
+html body .booking-workflow-dialog .consultation-frame-close{position:absolute!important;right:14px!important;top:12px!important;color:#a4814e!important}
+html body #consultation-form .premium-booking-steps{position:relative!important;display:flex!important;justify-content:center!important;gap:0!important;margin:0 0 16px!important}
+html body #consultation-form .premium-booking-steps>span{position:relative!important;flex:0 0 38%!important;display:flex!important;flex-direction:column!important;align-items:center!important;border:0!important;gap:5px!important;padding:0!important}
+html body #consultation-form .premium-booking-steps>span:first-child::after{content:"";position:absolute;top:14px;left:50%;width:100%;height:2px;background:#c9b99f;z-index:0}
+html body #consultation-form .premium-booking-steps b{position:relative;z-index:1;width:30px!important;height:30px!important;border-radius:50%!important;background:#faf7f2!important;border:1px solid #c9b99f!important;color:#102a3a!important}
+html body #consultation-form .premium-booking-steps .active b{background:#102a3a!important;color:white!important}
+html body #consultation-form .premium-booking-grid{display:grid!important;grid-template-columns:1fr!important;gap:8px!important}
+html body #consultation-form .premium-time-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
+html body #consultation-form .premium-time-grid button{font-size:12px!important;min-height:29px!important;padding:3px!important}
+html body #consultation-form .premium-calendar-days button{min-height:28px!important}
+html body #consultation-form .premium-booking button[data-state="booked"]{background:#f9dddd!important;color:#a92323!important;border:1px solid #e8b1b1!important;opacity:1!important;cursor:not-allowed!important}
+html body #consultation-form .premium-booking-head{display:none!important}
+html body #consultation-form .consultation-fields label:has(input[name="email"]),html body #consultation-form .consultation-fields label:has(input[name="phone"]),html body #consultation-form .consultation-fields label:has(select),html body #consultation-form .consultation-fields label:has(textarea){grid-column:1/-1!important}
+html body #consultation-form .consultation-fields :is(input,select,textarea){font-size:16px!important}
+html body #consultation-form .booking-step-2{overflow-x:hidden}
+@media(max-width:480px){html body .booking-workflow-dialog .consultation-frame-top strong{font-size:25px!important}html body #consultation-form .premium-time-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+`;document.head.append(style)})();
