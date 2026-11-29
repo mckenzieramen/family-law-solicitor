@@ -329,3 +329,8 @@ html body #consultation-form.booking-step-2 .consultation-footer button[type=sub
 html body #consultation-form.booking-step-2 #consultation-result{grid-column:1/-1!important;margin:0!important}
 html body #consultation-form.booking-step-2 .premium-booking-footer{margin:4px 0!important;padding:0!important}
 `;document.head.append(style)})();
+
+(()=>{const style=document.createElement('style');style.textContent=`
+html body #consultation-form.booking-step-2 .premium-times{border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;padding:0!important;border-radius:0!important;width:100%!important}
+html body #consultation-form.booking-step-2 .premium-time-grid{border:0!important;box-shadow:none!important;background:transparent!important;padding:0!important}
+`;document.head.append(style)})();
