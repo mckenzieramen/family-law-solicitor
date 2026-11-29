@@ -15,23 +15,24 @@
   const timeLabel=preferred?.closest('label');
   if(timeLabel)timeLabel.hidden=true;
   const steps=document.createElement('div');steps.className='premium-booking-steps';
-  steps.innerHTML='<span data-step="2"><b>01</b><span>Date & time</span></span><span data-step="1"><b>02</b><span>Your details</span></span><span data-step="3"><b>03</b><span>Review & submit</span></span>';
+  steps.innerHTML='<span data-step="1"><b>01</b><span>Your information</span></span><span data-step="2"><b>02</b><span>Date & time</span></span>';
   form.querySelector('h3')?.after(steps);
   const controls=document.createElement('div');controls.className='premium-booking-navigation';
   controls.innerHTML='<button type="button" class="premium-back" hidden>Back</button><button type="button" class="premium-next" disabled>Next</button>';
   footer.before(controls);
   const back=controls.querySelector('.premium-back'),next=controls.querySelector('.premium-next'),submit=footer.querySelector('button[type="submit"]');
+  if(submit)submit.textContent='Submit consultation request';
   const review=document.createElement('div');review.className='premium-booking-review';review.hidden=true;
   footer.before(review);
   const originalContinue=calendar.querySelector('[data-continue]');
   if(originalContinue)originalContinue.hidden=true;
-  let step=2;
+  let step=1;
   let transitioning=false;
   function updateNextState(){
    const ready=step===2?Boolean(preferred?.value):step===1 && [...fields.querySelectorAll('[required]')].every(field=>field.checkValidity());
    next.disabled=transitioning||!ready;
    next.setAttribute('aria-disabled',String(transitioning||!ready));
-   back.disabled=transitioning;
+   back.disabled=transitioning;if(submit)submit.disabled=step!==2||!preferred?.value;
   }
   preferred?.addEventListener('change',updateNextState);
   fields.addEventListener('input',updateNextState);
@@ -41,10 +42,10 @@
    step=n;form.classList.toggle('booking-step-2',n===2);fields.hidden=n!==1;calendar.hidden=n!==2;review.hidden=n!==3;
    if(changed){const scroller=form.closest('.consultation-frame-body');if(scroller)scroller.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
    updateNextState();
-   back.hidden=n===2;next.hidden=n===3;footer.hidden=n!==3;
-   next.textContent=n===2?'Continue to your details':'Review request';
+   back.hidden=n===1;next.hidden=n===2;footer.hidden=n!==2;if(submit)submit.disabled=n!==2||!preferred?.value;
+   next.textContent='Select date & time';
    for(const item of steps.children){
-    const id=Number(item.dataset.step),completed=n===1?id===2:n===3&&id!==3;
+    const id=Number(item.dataset.step),completed=n===2&&id===1;
     item.classList.toggle('active',id===n);item.classList.toggle('completed',completed);item.classList.remove('completing');item.removeAttribute('aria-busy');
     const badge=item.querySelector('b');if(badge){if(!badge.dataset.number)badge.dataset.number=badge.textContent;badge.textContent=completed?'✓':badge.dataset.number;}
    }
@@ -84,15 +85,15 @@
   function advance(to){if(!transitioning)show(to);}
   next.addEventListener('click',()=>{
    if(transitioning)return;
-   if(step===1){if(!validateDetails())return;advance(3);}
+   if(step===1){if(!validateDetails())return;advance(2);}
    else if(step===2){if(!preferred.value){const status=calendar.querySelector('[data-status]');if(status)status.textContent='Please select a preferred date and time before continuing.';return;}advance(1);}
   });
-  back.addEventListener('click',()=>{if(!transitioning)show(step===3?1:2);});
-  form.addEventListener('submit',e=>{if(step!==3){e.preventDefault();e.stopImmediatePropagation();show(2);}},true);
+  back.addEventListener('click',()=>{if(!transitioning)show(1);});
+  form.addEventListener('submit',e=>{if(step!==2||!preferred?.value||!validateDetails()){e.preventDefault();e.stopImmediatePropagation();if(step!==2)show(1);}},true);
   const result=form.querySelector('#consultation-result');
-  if(result){const observer=new MutationObserver(()=>{if(/Inquiry received/i.test(result.textContent||'')){document.querySelector('.booking-workflow-dialog')?.close();show(2);}});observer.observe(result,{childList:true,characterData:true,subtree:true});}
-  form.addEventListener('prevail:booking-open',()=>{show(2);});
-  show(2);
+  if(result){const observer=new MutationObserver(()=>{if(/Inquiry received/i.test(result.textContent||'')){document.querySelector('.booking-workflow-dialog')?.close();show(1);}});observer.observe(result,{childList:true,characterData:true,subtree:true});}
+  form.addEventListener('prevail:booking-open',()=>{show(1);});
+  show(1);
  }
  new MutationObserver(()=>{if(document.querySelector('.client-home #consultation-form .premium-booking'))init();}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
