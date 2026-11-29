@@ -291,3 +291,19 @@ html body .booking-workflow-dialog #consultation-form .premium-booking-steps>spa
 @keyframes prevailStepTravel{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){#consultation-form .prevail-reference-progress *{animation:none!important;transition:none!important}}
 `;document.head.append(style)})();
+
+(()=>{const style=document.createElement('style');style.textContent=`
+#consultation-form .prevail-time-select{width:100%;box-sizing:border-box;min-height:42px;border:1px solid #c9b99f;border-radius:8px;background:#faf7f2;color:#102a3a;padding:8px 12px;font-size:16px!important}
+html body .booking-workflow-dialog .consultation-frame-body{padding:8px 20px 14px!important;overflow-x:hidden!important;overscroll-behavior:contain}
+html body .booking-workflow-dialog #contact{padding:0!important;margin:0!important;min-height:0!important}
+html body .booking-workflow-dialog #consultation-form .prevail-reference-progress{margin:6px auto 12px!important}
+html body .booking-workflow-dialog #consultation-form h3{margin:0 0 6px!important;font-size:24px!important}
+html body .booking-workflow-dialog #consultation-form .premium-calendar{padding:8px!important}
+html body .booking-workflow-dialog #consultation-form .premium-calendar-days button{min-height:27px!important;height:27px!important}
+html body .booking-workflow-dialog #consultation-form .premium-times{padding:6px 0!important}
+html body .booking-workflow-dialog #consultation-form .premium-times p{margin:4px 0!important;font-size:11px!important}
+html body .booking-workflow-dialog #consultation-form .consultation-fields:not([hidden]){gap:6px 12px!important}
+html body .booking-workflow-dialog #consultation-form .consultation-fields textarea{min-height:44px!important;height:44px!important}
+html body .booking-workflow-dialog #consultation-form .premium-booking-navigation{margin:6px 0 0!important}
+html body .booking-workflow-dialog #consultation-form .consultation-fields :is(input,select,textarea){font-size:16px!important}
+`;document.head.append(style)})();
