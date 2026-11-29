@@ -42,7 +42,7 @@
    step=n;if(heading)heading.textContent=n===1?'Your information':'Choose your preferred time';form.classList.toggle('booking-step-2',n===2);fields.hidden=n!==1;calendar.hidden=n!==2;review.hidden=n!==3;
    if(changed){const scroller=form.closest('.consultation-frame-body');if(scroller)scroller.scrollTo({top:0,behavior:'auto'});}
    updateNextState();
-   back.hidden=n===1;next.hidden=n===2;footer.hidden=n!==2;if(submit)submit.disabled=n!==2||!preferred?.value;
+   back.hidden=n===1;next.hidden=n===2;footer.hidden=n!==2;if(n===2){footer.prepend(back);}else{controls.prepend(back);}if(submit)submit.disabled=n!==2||!preferred?.value;
    next.setAttribute('aria-label','Swipe to Schedule');
    for(const item of steps.children){
     const id=Number(item.dataset.step),completed=n===2&&id===1;
@@ -306,4 +306,26 @@ html body .booking-workflow-dialog #consultation-form .consultation-fields:not([
 html body .booking-workflow-dialog #consultation-form .consultation-fields textarea{min-height:44px!important;height:44px!important}
 html body .booking-workflow-dialog #consultation-form .premium-booking-navigation{margin:6px 0 0!important}
 html body .booking-workflow-dialog #consultation-form .consultation-fields :is(input,select,textarea){font-size:16px!important}
+`;document.head.append(style)})();
+
+(()=>{const style=document.createElement('style');style.textContent=`
+html body .booking-workflow-dialog:has(#consultation-form.booking-step-2){height:auto!important;max-height:calc(100dvh - 20px)!important}
+html body .booking-workflow-dialog:has(#consultation-form.booking-step-2) .consultation-frame-top{position:relative!important;flex-shrink:0!important;top:auto!important}
+html body .booking-workflow-dialog:has(#consultation-form.booking-step-2) .consultation-frame-body{padding:6px 20px 14px!important;max-height:none!important;min-height:0!important}
+html body #consultation-form.booking-step-2 .premium-booking-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+html body #consultation-form.booking-step-2 .premium-calendar{padding:8px 12px!important;border:1px solid #ded3c3!important;border-radius:12px!important;background:transparent!important}
+html body #consultation-form.booking-step-2 .premium-calendar-header{margin:0 0 5px!important;padding:0!important;min-height:30px!important}
+html body #consultation-form.booking-step-2 .premium-calendar-weekdays,html body #consultation-form.booking-step-2 .premium-calendar-days{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:2px!important;margin:0!important}
+html body #consultation-form.booking-step-2 .premium-calendar-days button{height:28px!important;min-height:28px!important;max-height:28px!important;padding:0!important;margin:0!important;border-radius:50%!important}
+html body #consultation-form.booking-step-2 .premium-times{padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+html body #consultation-form.booking-step-2 .premium-time-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;width:100%!important}
+html body #consultation-form.booking-step-2 .premium-time-grid button{width:100%!important;min-height:30px!important;padding:3px!important;font-size:11px!important;border:1px solid #c9b99f!important;border-radius:7px!important;background:#faf7f2!important;color:#102a3a!important}
+html body #consultation-form.booking-step-2 .premium-time-grid button[aria-pressed="true"]{background:#102a3a!important;color:white!important}
+html body #consultation-form.booking-step-2 .premium-booking button[data-state="booked"]{background:#f9dddd!important;color:#a92323!important}
+html body #consultation-form.booking-step-2 .premium-booking-navigation{display:none!important}
+html body #consultation-form.booking-step-2 .consultation-footer{display:grid!important;grid-template-columns:1fr 3fr!important;gap:8px!important;margin:8px 0 0!important;padding:0!important;border:0!important}
+html body #consultation-form.booking-step-2 .consultation-footer .premium-back{background:#eee6da!important;border:0!important;min-height:44px!important}
+html body #consultation-form.booking-step-2 .consultation-footer button[type=submit]{justify-content:center!important;min-height:44px!important}
+html body #consultation-form.booking-step-2 #consultation-result{grid-column:1/-1!important;margin:0!important}
+html body #consultation-form.booking-step-2 .premium-booking-footer{margin:4px 0!important;padding:0!important}
 `;document.head.append(style)})();
