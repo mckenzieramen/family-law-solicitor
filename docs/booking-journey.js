@@ -45,8 +45,8 @@
       const count=new Date(Date.UTC(year,month,0)).getUTCDate();
       for(let i=0;i<first;i++){const blank=document.createElement('span');blank.className='premium-blank';days.append(blank);}
       for(let day=1;day<=count;day++){
-        const value=iso(year,month,day),button=document.createElement('button');button.type='button';button.textContent=day;const full=options.every(t=>isBooked(value,t));button.disabled=value<today&&!full;button.setAttribute('aria-label',value);button.setAttribute('aria-pressed',String(value===selectedDate));
-        button.dataset.state=full?'booked':button.disabled?'unavailable':'requestable';if(full){button.setAttribute('aria-disabled','true');button.title='Fully booked';button.setAttribute('aria-label',value+' fully booked');}
+        const value=iso(year,month,day),button=document.createElement('button');button.type='button';button.textContent=day;const full=options.every(t=>isBooked(value,t));button.disabled=value<today||full;button.setAttribute('aria-label',value);button.setAttribute('aria-pressed',String(value===selectedDate));
+        button.dataset.state=full?'booked':button.disabled?'unavailable':'requestable';if(full){button.setAttribute('aria-disabled','true');button.setAttribute('aria-label',value+' fully booked');}
         button.addEventListener('click',()=>{if(full){notice('Fully Booked','Please select another date.');return;}selectedDate=value;selectedTime='';renderDays();sync();});
         days.append(button);
       }
@@ -57,9 +57,9 @@
         const occupied=!!selectedDate&&isBooked(selectedDate,time);
         const button=document.createElement('button');button.type='button';
         button.textContent=new Intl.DateTimeFormat('en-AU',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'UTC'}).format(new Date('2026-01-01T'+time+':00Z')).toUpperCase();
-        button.dataset.state=occupied?'booked':'requestable';button.disabled=!selectedDate;
+        button.dataset.state=occupied?'booked':'requestable';button.disabled=!selectedDate||occupied;
         button.setAttribute('aria-pressed',String(!occupied&&selectedTime===time));
-        if(occupied){button.setAttribute('aria-disabled','true');button.title='Already booked';}
+        if(occupied){button.setAttribute('aria-disabled','true');button.setAttribute('aria-label',button.textContent+' unavailable');}
         button.addEventListener('click',()=>{if(occupied){notice('Already Booked','Please select another time.');return;}selectedTime=time;sync();});
         times.append(button);
       }
@@ -84,3 +84,5 @@
 (()=>{const style=document.createElement('style');style.textContent='.prevail-booked-notice{width:min(340px,calc(100vw - 32px));border:1px solid #e7b0b0;border-radius:16px;padding:24px;background:#fffaf7;color:#102a3a;text-align:center;box-shadow:0 16px 50px #0002}.prevail-booked-notice::backdrop{background:#102a3a55}.prevail-booked-notice h3{color:#a92323;font:600 24px Georgia,serif;margin:0 0 10px}.prevail-booked-notice p{font:14px/1.5 system-ui;margin:0 0 20px}.prevail-booked-notice button{background:#102a3a;color:white;border:0;border-radius:7px;padding:11px 28px;cursor:pointer}.premium-booking button[data-state="booked"]{pointer-events:auto!important;cursor:pointer!important;background:#f9dddd!important;color:#a92323!important}';document.head.append(style)})();
 
 (()=>{const style=document.createElement('style');style.textContent='html body #consultation-form .premium-booking .premium-time-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:3px!important;row-gap:3px!important;column-gap:3px!important;width:100%!important}html body #consultation-form .premium-booking .premium-time-grid>button{margin:0!important;width:100%!important;min-width:0!important}html body #consultation-form [data-status][hidden]{display:none!important}';document.head.append(style)})();
+
+(()=>{const st=document.createElement('style');st.textContent='#consultation-form .premium-booking button[data-state="booked"]:disabled{background:#f8d7d7!important;color:#b32626!important;border:1px solid #e3a4a4!important;opacity:1!important;cursor:not-allowed!important;pointer-events:none!important}';document.head.append(st)})();
