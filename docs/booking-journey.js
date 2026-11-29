@@ -53,16 +53,16 @@
     }
     function renderTimes(){
       times.replaceChildren();
-      const select=document.createElement('select');select.className='prevail-time-select';select.setAttribute('aria-label','Preferred time, Sydney time');
-      const placeholder=new Option('Select preferred time','');select.add(placeholder);
       for(const time of options){
         const occupied=!!selectedDate&&isBooked(selectedDate,time);
-        const label=new Intl.DateTimeFormat('en-AU',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'UTC'}).format(new Date('2026-01-01T'+time+':00Z'));
-        const option=new Option(label+(occupied?' — Booked':''),time);option.disabled=occupied; if(occupied)option.style.color='#a92323';select.add(option);
+        const button=document.createElement('button');button.type='button';
+        button.textContent=new Intl.DateTimeFormat('en-AU',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'UTC'}).format(new Date('2026-01-01T'+time+':00Z')).toUpperCase();
+        button.dataset.state=occupied?'booked':'requestable';button.disabled=!selectedDate;
+        button.setAttribute('aria-pressed',String(!occupied&&selectedTime===time));
+        if(occupied){button.setAttribute('aria-disabled','true');button.title='Already booked';}
+        button.addEventListener('click',()=>{if(occupied){notice('Already Booked','Please select another time.');return;}selectedTime=time;sync();});
+        times.append(button);
       }
-      select.disabled=!selectedDate;select.value=selectedTime;
-      select.addEventListener('change',()=>{if(isBooked(selectedDate,select.value))return;selectedTime=select.value;sync();times.querySelector('select')?.focus();});
-      times.append(select);
     }
     // A calendar integration can update confirmed bookings and dispatch this event.
     window.addEventListener('prevail:bookings-updated',()=>{
