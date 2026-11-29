@@ -358,3 +358,5 @@ html body .booking-workflow-dialog #consultation-form .consultation-fields :is(i
 `;document.head.append(style)})();
 
 (()=>{const style=document.createElement('style');style.textContent='html body .booking-workflow-dialog #consultation-form .consultation-fields label:has(textarea[name="message"]){grid-column:1/-1!important}html body .booking-workflow-dialog #consultation-form .consultation-fields .prevail-icon-field textarea[name="message"]{height:88px!important;min-height:88px!important;width:100%!important;resize:vertical!important;max-height:180px!important}';document.head.append(style)})();
+
+(()=>{const style=document.createElement('style');style.textContent='html body .booking-workflow-dialog #consultation-form .consultation-fields .prevail-icon-field textarea[name="message"]{height:108px!important;min-height:108px!important}html body #consultation-form.booking-step-2 .premium-booking-status,html body #consultation-form.booking-step-2 .premium-booking-footer,html body #consultation-form.booking-step-2 .premium-times>p{display:none!important}';document.head.append(style)})();
