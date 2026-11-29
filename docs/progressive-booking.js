@@ -43,7 +43,7 @@
    if(changed){const scroller=form.closest('.consultation-frame-body');if(scroller)scroller.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
    updateNextState();
    back.hidden=n===1;next.hidden=n===2;footer.hidden=n!==2;if(submit)submit.disabled=n!==2||!preferred?.value;
-   next.textContent='Select date & time';
+   next.textContent='Continue to scheduling';
    for(const item of steps.children){
     const id=Number(item.dataset.step),completed=n===2&&id===1;
     item.classList.toggle('active',id===n);item.classList.toggle('completed',completed);item.classList.remove('completing');item.removeAttribute('aria-busy');
@@ -137,4 +137,26 @@ html body #consultation-form .premium-booking-navigation:has(button:not([hidden]
 html body #consultation-form .premium-booking-navigation button[hidden]{display:none!important}
 html body #consultation-form .consultation-footer{margin:8px 0 0!important;padding:10px 0!important}
 @media(max-width:600px){html body #consultation-form .consultation-fields{grid-template-columns:1fr!important;gap:10px!important}html body #consultation-form .premium-booking-steps>span>span{font-size:11px!important}}
+`;document.head.append(style)})();
+
+(()=>{const style=document.createElement('style');style.textContent=`
+html body .booking-workflow-dialog{width:min(680px,calc(100vw - 24px))!important;max-height:calc(100dvh - 24px)!important;background:#fcfaf7!important;border-radius:14px!important}
+html body .booking-workflow-dialog .consultation-frame-top{padding:12px 24px!important;background:#fcfaf7!important}
+html body .booking-workflow-dialog .consultation-frame-body{padding:16px 24px!important;max-height:calc(100dvh - 90px)!important;overflow-y:auto!important;overscroll-behavior:contain}
+html body #consultation-form{background:#fcfaf7!important}
+html body #consultation-form h3{font:400 28px/1.15 Georgia,serif!important;margin:0 0 8px!important}
+html body #consultation-form .premium-booking-steps{margin:0 0 14px!important;gap:12px!important}
+html body #consultation-form .premium-booking-steps>span{min-height:30px!important;padding:5px 0!important}
+html body #consultation-form .premium-booking-steps b{width:22px!important;height:22px!important;font-size:11px!important}
+html body #consultation-form .consultation-fields:not([hidden]){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px 18px!important}
+html body #consultation-form .consultation-fields label{font:500 12px/1.3 system-ui,sans-serif!important;color:#62594f!important;gap:3px!important}
+html body #consultation-form .consultation-fields :is(input,select,textarea){font-size:16px!important;line-height:1.25!important;min-height:36px!important;height:36px!important;padding:5px 2px!important;border:0!important;border-bottom:1px solid #cfc5b6!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;width:100%!important;box-sizing:border-box!important}
+html body #consultation-form .consultation-fields :is(input,select,textarea):focus{outline:0!important;border-bottom:2px solid #a4814e!important}
+html body #consultation-form .consultation-fields textarea{height:58px!important;min-height:58px!important;background:#f5f1eb!important;padding:8px!important;border-radius:4px!important;resize:vertical}
+html body #consultation-form .premium-booking-navigation{position:static!important;margin:10px 0 0!important;padding:4px 0!important;background:transparent!important}
+html body #consultation-form .premium-next,html body #consultation-form button[type=submit]{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;min-height:46px!important;border-radius:5px!important;padding:12px 18px!important;font:500 14px/1.3 system-ui!important;letter-spacing:.02em!important;background:#102a3a!important;color:#fff!important;transition:background .18s ease!important}
+html body #consultation-form .premium-next::after{content:"";width:9px;height:9px;border-top:1.5px solid #d8bf99;border-right:1.5px solid #d8bf99;transform:rotate(45deg);margin-left:12px}
+html body #consultation-form .premium-next:not(:disabled):hover{background:#234557!important}
+html body #consultation-form .premium-next[hidden],html body #consultation-form [hidden]{display:none!important}
+@media(max-width:600px){html body .booking-workflow-dialog{width:calc(100vw - 12px)!important;max-height:calc(100dvh - 12px)!important}html body .booking-workflow-dialog .consultation-frame-top{padding:10px 14px!important}html body .booking-workflow-dialog .consultation-frame-body{padding:10px 14px!important;max-height:calc(100dvh - 70px)!important}html body #consultation-form .consultation-fields:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px 12px!important}html body #consultation-form .consultation-fields :is(input,select,textarea){font-size:16px!important}html body #consultation-form .consultation-message{grid-column:1/-1!important}html body #consultation-form h3{font-size:23px!important}}
 `;document.head.append(style)})();
