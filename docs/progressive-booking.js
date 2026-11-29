@@ -122,7 +122,7 @@
   form.addEventListener('submit',e=>{if(step!==2||!preferred?.value||!validateDetails()){e.preventDefault();e.stopImmediatePropagation();if(step!==2)show(1);}},true);
   const result=form.querySelector('#consultation-result');
   if(result){const observer=new MutationObserver(()=>{if(/Inquiry received/i.test(result.textContent||'')){show(1);}});observer.observe(result,{childList:true,characterData:true,subtree:true});}
-  form.addEventListener('prevail:booking-open',()=>{show(1);});
+  form.addEventListener('prevail:booking-open',()=>{show(step);});
   function slider(button,label){
    if(!button)return;
    button.classList.add('prevail-swipe');
