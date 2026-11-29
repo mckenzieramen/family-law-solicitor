@@ -42,7 +42,7 @@
    if(changed){const scroller=form.closest('.consultation-frame-body');if(scroller)scroller.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
    updateNextState();
    back.hidden=n===2;next.hidden=n===3;footer.hidden=n!==3;
-   next.textContent='Next';
+   next.textContent=n===2?'Continue to your details':'Review request';
    for(const item of steps.children){
     const id=Number(item.dataset.step),completed=n===1?id===2:n===3&&id!==3;
     item.classList.toggle('active',id===n);item.classList.toggle('completed',completed);item.classList.remove('completing');item.removeAttribute('aria-busy');
@@ -81,20 +81,7 @@
    for(const field of required){if(!field.reportValidity())return false;}
    return true;
   }
-  function advance(to){
-   if(transitioning)return;
-   const current=[...steps.children].find(item=>Number(item.dataset.step)===step);
-   if(!current){show(to);return;}
-   const scroller=form.closest('.consultation-frame-body');if(scroller)scroller.scrollTop=0;
-   transitioning=true;updateNextState();
-   current.classList.add('completing');current.setAttribute('aria-busy','true');
-   const badge=current.querySelector('b');if(badge)badge.textContent='';
-   window.setTimeout(()=>{
-    current.classList.remove('completing');current.classList.add('completed');current.removeAttribute('aria-busy');
-    if(badge)badge.textContent='✓';
-    window.setTimeout(()=>{show(to);transitioning=false;updateNextState();},260);
-   },520);
-  }
+  function advance(to){if(!transitioning)show(to);}
   next.addEventListener('click',()=>{
    if(transitioning)return;
    if(step===1){if(!validateDetails())return;advance(3);}
@@ -110,3 +97,26 @@
  new MutationObserver(()=>{if(document.querySelector('.client-home #consultation-form .premium-booking'))init();}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
+(()=>{const style=document.createElement('style');style.textContent=`
+html body .booking-workflow-dialog{width:min(760px,calc(100vw - 28px))!important;max-height:92dvh!important;border:1px solid #e4dbcd!important;border-radius:16px!important;background:#fffdf9!important;box-shadow:0 20px 70px #102a3a33!important}
+html body .booking-workflow-dialog::backdrop{background:#102a3a80!important}
+html body .booking-workflow-dialog .consultation-frame-top{background:#f8f5ee!important;color:#102a3a!important;padding:16px 22px!important;border-bottom:1px solid #e4dbcd!important}
+html body .booking-workflow-dialog .consultation-frame-body{padding:20px!important;background:#fffdf9!important;overflow:auto!important}
+html body #consultation-form{background:#fffdf9!important;box-shadow:none!important;border:0!important;padding:0!important;color:#102a3a!important}
+html body #consultation-form [hidden]{display:none!important}
+html body #consultation-form .premium-booking-steps{display:flex!important;gap:8px!important;margin:16px 0 24px!important;padding:0!important;background:transparent!important}
+html body #consultation-form .premium-booking-steps>span{flex:1!important;display:flex!important;align-items:center!important;gap:7px!important;border:0!important;border-bottom:2px solid #e4dbcd!important;border-radius:0!important;background:transparent!important;padding:10px 2px!important;color:#62594f!important;font:500 12px/1.4 system-ui!important}
+html body #consultation-form .premium-booking-steps>span.active{border-color:#a4814e!important;color:#102a3a!important}
+html body #consultation-form .premium-booking-steps b{background:#eee7da!important;color:#795b32!important;border-radius:50%!important;width:25px!important;height:25px!important;display:grid!important;place-items:center!important;flex:none!important}
+html body #consultation-form .premium-booking{padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important}
+html body #consultation-form .premium-booking-grid{display:grid!important;grid-template-columns:1.1fr 1fr!important;gap:20px!important}
+html body #consultation-form :is(.premium-calendar,.premium-times,.premium-booking-review){background:#fff!important;border:1px solid #e4dbcd!important;border-radius:12px!important;padding:14px!important;box-shadow:none!important}
+html body #consultation-form :is(.premium-calendar-days,.premium-time-grid) button{border-radius:8px!important;box-shadow:none!important;min-height:40px!important;font:500 13px system-ui!important}
+html body #consultation-form :is(.premium-calendar-days,.premium-time-grid) button[aria-pressed=true]{background:#102a3a!important;color:white!important;border-color:#102a3a!important}
+html body #consultation-form .premium-booking-navigation{display:flex!important;gap:10px!important;justify-content:flex-end!important;margin-top:20px!important}
+html body #consultation-form .premium-next,html body #consultation-form button[type=submit]{background:#102a3a!important;color:white!important;border:0!important;border-radius:9px!important;padding:13px 20px!important;box-shadow:none!important}
+html body #consultation-form .premium-next:disabled{opacity:.45!important}
+html body #consultation-form .consultation-fields :is(input,select,textarea){background:white!important;border:1px solid #d9d1c4!important;border-radius:8px!important;box-shadow:none!important;min-height:44px!important}
+html body #consultation-form .premium-booking-footer{background:transparent!important;border:0!important;padding:12px 0!important}
+@media(max-width:600px){html body .booking-workflow-dialog .consultation-frame-body{padding:14px!important}html body #consultation-form .premium-booking-grid{grid-template-columns:1fr!important;gap:12px!important}html body #consultation-form .premium-booking-steps>span{font-size:11px!important}html body #consultation-form .premium-next{flex:1!important}}
+`;document.head.append(style)})();
