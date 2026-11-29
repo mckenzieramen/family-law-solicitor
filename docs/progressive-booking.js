@@ -349,3 +349,10 @@ html body #consultation-form .consultation-fields .prevail-icon-field :is(input,
 #consultation-form .prevail-time-heading .prevail-field-icon{width:21px;height:21px;color:#a4814e;flex:none}
 html body .booking-workflow-dialog #consultation-form :is(.premium-next,.premium-back,.consultation-footer button[type=submit]){min-height:46px!important}
 `;document.head.append(style)})();
+
+(()=>{const style=document.createElement('style');style.textContent=`
+html body .booking-workflow-dialog #consultation-form:not(.booking-step-2) .consultation-fields:not([hidden]){border:1px solid #e3d9ca!important;border-radius:12px!important;padding:12px!important;background:transparent!important;box-sizing:border-box!important}
+html body .booking-workflow-dialog #consultation-form .consultation-fields label{font-weight:700!important;font-size:13px!important;color:#102a3a!important;line-height:1.4!important}
+html body .booking-workflow-dialog #consultation-form .consultation-fields label>span:not(.prevail-icon-field){font-weight:700!important}
+html body .booking-workflow-dialog #consultation-form .consultation-fields :is(input,select,textarea){font-weight:400!important;font-size:16px!important}
+`;document.head.append(style)})();
