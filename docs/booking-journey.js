@@ -16,7 +16,7 @@
     if(!input)return;
     form.dataset.premiumCalendar='true';
     const shell=document.createElement('section');shell.className='premium-booking';shell.setAttribute('aria-label','Preferred consultation date and time');
-    shell.innerHTML='<div class="premium-booking-head"><span class="premium-booking-head-icon" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15h2m4 0h2"/></svg></span><div><strong>Preferred consultation time</strong><small>8:30 AM – 5:30 PM · Sydney local time</small></div></div><div class="premium-booking-grid"><div class="premium-calendar"><div class="premium-calendar-header"><button type="button" data-prev aria-label="Previous month">‹</button><strong data-month></strong><button type="button" data-next aria-label="Next month">›</button></div><div class="premium-calendar-weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div class="premium-calendar-days" data-days></div></div><div class="premium-times"><strong>Preferred time</strong><p>These are suggested enquiry times, not confirmed available appointments.</p><div class="premium-time-grid" data-times></div><p class="premium-booking-status" data-status aria-live="polite">Select a date and time to include in your enquiry.</p></div></div><div class="premium-booking-footer"><small>Appointment requests are subject to confirmation by the firm.</small><button type="button" data-continue>Continue to your details →</button></div>';
+    shell.innerHTML='<div class="premium-booking-head"><span class="premium-booking-head-icon" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15h2m4 0h2"/></svg></span><div><strong>Preferred consultation time</strong><small>8:30 AM – 5:30 PM · Sydney local time</small></div></div><div class="premium-booking-grid"><div class="premium-calendar"><div class="premium-calendar-header"><button type="button" data-prev aria-label="Previous month">‹</button><strong data-month></strong><button type="button" data-next aria-label="Next month">›</button></div><div class="premium-calendar-weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div class="premium-calendar-days" data-days></div></div><div class="premium-times"><strong>Preferred Time</strong><p>These are suggested enquiry times, not confirmed available appointments.</p><div class="premium-time-grid" data-times></div><p class="premium-booking-status" data-status aria-live="polite">Select a date and time to include in your enquiry.</p></div></div><div class="premium-booking-footer"><small>Appointment requests are subject to confirmation by the firm.</small><button type="button" data-continue>Continue to your details →</button></div>';
     const fields=form.querySelector('.consultation-fields');
     if(!fields)return;fields.before(shell);
     let year=part('year'),month=part('month'),selectedDate=today,selectedTime='';
@@ -53,20 +53,16 @@
     }
     function renderTimes(){
       times.replaceChildren();
-      const fullDate=selectedDate;
+      const select=document.createElement('select');select.className='prevail-time-select';select.setAttribute('aria-label','Preferred time, Sydney time');
+      const placeholder=new Option('Select preferred time','');select.add(placeholder);
       for(const time of options){
-        const button=document.createElement('button');
-        button.type='button';
-        button.textContent=new Intl.DateTimeFormat('en-AU',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'UTC'}).format(new Date('2026-01-01T'+time+':00Z'));
-        const occupied=!!fullDate&&isBooked(fullDate,time);
-        button.disabled=!fullDate;if(occupied)button.setAttribute('aria-disabled','true');
-        button.dataset.state=!fullDate?'unavailable':occupied?'booked':'requestable';
-        button.setAttribute('aria-label',button.textContent+(occupied?' booked':!fullDate?' select a date first':' open for request'));
-        button.setAttribute('aria-pressed',String(!occupied&&selectedTime===time));
-        button.title=occupied?'Already booked':!fullDate?'Select a date first':'Request this time; confirmation required';
-        button.addEventListener('click',()=>{if(occupied){notice('Already Booked','Please select another time.');return;}selectedTime=time;sync();});
-        times.append(button);
+        const occupied=!!selectedDate&&isBooked(selectedDate,time);
+        const label=new Intl.DateTimeFormat('en-AU',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'UTC'}).format(new Date('2026-01-01T'+time+':00Z'));
+        const option=new Option(label+(occupied?' — Booked':''),time);option.disabled=occupied; if(occupied)option.style.color='#a92323';select.add(option);
       }
+      select.disabled=!selectedDate;select.value=selectedTime;
+      select.addEventListener('change',()=>{if(isBooked(selectedDate,select.value))return;selectedTime=select.value;sync();times.querySelector('select')?.focus();});
+      times.append(select);
     }
     // A calendar integration can update confirmed bookings and dispatch this event.
     window.addEventListener('prevail:bookings-updated',()=>{
