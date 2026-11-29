@@ -82,7 +82,31 @@
    for(const field of required){if(!field.reportValidity())return false;}
    return true;
   }
-  function advance(to){if(transitioning||to===step)return;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){show(to);return;}const panel=step===1?fields:calendar;if(!panel.animate){show(to);return;}transitioning=true;updateNextState();const motion=panel.animate([{opacity:1,transform:'translateX(0)'},{opacity:0,transform:to===2?'translateX(-48px)':'translateX(48px)'}],{duration:180,easing:'ease-in'});motion.finished.catch(()=>{}).then(()=>{transitioning=false;show(to);});}
+  async function advance(to){
+   if(transitioning||to===step)return;
+   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){show(to);return;}
+   transitioning=true;updateNextState();
+   const first=steps.querySelector('[data-step="1"]'),second=steps.querySelector('[data-step="2"]');
+   const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+   try{
+    if(to===2){
+     first.classList.add('step-loading');first.setAttribute('aria-busy','true');
+     await wait(340);
+     first.classList.remove('step-loading');first.removeAttribute('aria-busy');
+     first.classList.add('step-tick');first.querySelector('b').textContent='✓';
+     await wait(180);
+     steps.classList.add('step-travel');
+     await wait(380);
+     second.classList.add('step-arrival');
+    }
+    const panel=step===1?fields:calendar;
+    if(panel.animate)await panel.animate([{opacity:1,transform:'translateX(0)'},{opacity:0,transform:to===2?'translateX(-48px)':'translateX(48px)'}],{duration:180,easing:'ease-in'}).finished.catch(()=>{});
+   }finally{
+    first.classList.remove('step-loading','step-tick');first.removeAttribute('aria-busy');
+    steps.classList.remove('step-travel');transitioning=false;show(to);
+    setTimeout(()=>second.classList.remove('step-arrival'),380);
+   }
+  }
   next.addEventListener('click',()=>{
    if(transitioning)return;
    if(step===1){if(!validateDetails())return;advance(2);}
@@ -255,4 +279,15 @@ html body .booking-workflow-dialog #consultation-form .premium-booking-steps>spa
 #consultation-form .prevail-reference-progress .active b{background:#102a3a;color:white;border-color:#102a3a}
 #consultation-form .prevail-reference-progress .active>span{font-weight:700}
 #consultation-form .prevail-reference-progress .completed b{border-color:#b08b49;color:#a4814e}
+`;document.head.append(style)})();
+(()=>{const style=document.createElement('style');style.textContent=`
+#consultation-form .prevail-reference-progress b{position:relative;transition:background .22s,color .22s,border-color .22s}
+#consultation-form .prevail-reference-progress .step-loading b::after{content:"";position:absolute;inset:-4px;border:2px solid #d9c7a8;border-top-color:#a4814e;border-radius:50%;animation:prevailStepSpin .55s linear infinite}
+#consultation-form .prevail-reference-progress .step-tick b{background:#faf7f2;color:#a4814e;border-color:#b08b49;animation:prevailStepPop .24s ease-out}
+#consultation-form .prevail-reference-progress.step-travel::after{content:"";position:absolute;left:25%;top:18px;height:2px;width:50%;background:#b08b49;transform-origin:left;animation:prevailStepTravel .38s cubic-bezier(.25,.7,.3,1) both;z-index:-1}
+#consultation-form .prevail-reference-progress .step-arrival b{background:#102a3a;color:#fff;border-color:#102a3a;animation:prevailStepPop .36s ease-out}
+@keyframes prevailStepSpin{to{transform:rotate(360deg)}}
+@keyframes prevailStepPop{0%{transform:scale(.85)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes prevailStepTravel{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){#consultation-form .prevail-reference-progress *{animation:none!important;transition:none!important}}
 `;document.head.append(style)})();
