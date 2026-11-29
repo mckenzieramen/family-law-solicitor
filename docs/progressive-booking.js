@@ -37,7 +37,7 @@
    const ready=step===2?Boolean(preferred?.value):step===1 && [...fields.querySelectorAll('[required]')].every(field=>field.checkValidity());
    next.disabled=transitioning||!ready;
    next.setAttribute('aria-disabled',String(transitioning||!ready));
-   back.disabled=transitioning;if(submit)submit.disabled=step!==2||!preferred?.value;
+   back.disabled=transitioning;if(submit)submit.disabled=step!==2||transitioning||form.dataset.sending==='1';
   }
   preferred?.addEventListener('change',updateNextState);
   fields.addEventListener('input',updateNextState);
@@ -47,7 +47,7 @@
    step=n;if(heading)heading.textContent=n===1?'Your information':'Choose your preferred time';form.classList.toggle('booking-step-2',n===2);fields.hidden=n!==1;calendar.hidden=n!==2;review.hidden=n!==3;
    if(changed){const scroller=form.closest('.consultation-frame-body');if(scroller)scroller.scrollTo({top:0,behavior:'auto'});}
    updateNextState();
-   back.hidden=n===1;next.hidden=n===2;footer.hidden=n!==2;if(n===2){footer.prepend(back);}else{controls.prepend(back);}if(submit)submit.disabled=n!==2||!preferred?.value;
+   back.hidden=n===1;next.hidden=n===2;footer.hidden=n!==2;if(n===2){footer.prepend(back);}else{controls.prepend(back);}if(submit)submit.disabled=n!==2||form.dataset.sending==='1';
    next.setAttribute('aria-label','Swipe to Schedule');
    for(const item of steps.children){
     const id=Number(item.dataset.step),completed=n===2&&id===1;
@@ -118,6 +118,7 @@
    else if(step===2){if(!preferred.value){const status=calendar.querySelector('[data-status]');if(status)status.textContent='Please select a preferred date and time before continuing.';return;}advance(1);}
   });
   back.addEventListener('click',()=>advance(1));
+  submit?.addEventListener('click',e=>{e.preventDefault();if(step!==2||transitioning||form.dataset.sending==='1')return;if(!preferred?.value){const hint=calendar.querySelector('.prevail-time-hint');if(hint){hint.textContent='Please select a date and preferred time first.';hint.style.color='#a92323';}return;}if(!form.checkValidity()){show(1);form.reportValidity();return;}form.requestSubmit(submit);});
   form.addEventListener('submit',e=>{if(step!==2||!preferred?.value||!validateDetails()){e.preventDefault();e.stopImmediatePropagation();if(step!==2)show(1);}},true);
   const result=form.querySelector('#consultation-result');
   if(result){const observer=new MutationObserver(()=>{if(/Inquiry received/i.test(result.textContent||'')){document.querySelector('.booking-workflow-dialog')?.close();show(1);}});observer.observe(result,{childList:true,characterData:true,subtree:true});}
