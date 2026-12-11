@@ -578,7 +578,7 @@ if (sampleMode) {
   status.textContent = 'Opening the sample workspace…';
   try {
     const [{mountWorkflow}, {mountInbox}] = await Promise.all([
-      import('../docs/admin/workflow.js?v=task-delete-1211'),
+      import('../docs/admin/workflow.js?v=calendar-day-actions-1211'),
       import('../docs/admin/inbox.js?v=client-enquiry-tabs-2')
     ]);
     mountWorkflow(null, null, true);
