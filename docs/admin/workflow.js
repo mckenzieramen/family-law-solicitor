@@ -1366,6 +1366,11 @@ export function mountWorkflow(db, uid, sampleMode = false, authUser = null) {
         link.addEventListener('click', () => dialog.close(), {once:true});
         card.append(link);
       }
+      if(!isConsultation){
+        const actions=document.createElement('div');actions.style.cssText='display:flex;justify-content:flex-end;gap:8px;margin-top:10px';
+        const edit=document.createElement('button');edit.type='button';edit.textContent='Edit';edit.dataset.edit=item.id;edit.onclick=()=>dialog.close();
+        const remove=document.createElement('button');remove.type='button';remove.dataset.remove=item.id;remove.textContent='Delete';remove.setAttribute('aria-label','Delete '+heading.textContent);remove.style.cssText='color:#b42332;border:1px solid #e7b8bc;background:#fff5f5;border-radius:6px;padding:6px 12px;cursor:pointer';remove.onclick=()=>dialog.close();actions.append(edit,remove);card.append(actions);
+      }
       itemsRoot.append(card);
     }
     dialog.dataset.date = dayKey;
