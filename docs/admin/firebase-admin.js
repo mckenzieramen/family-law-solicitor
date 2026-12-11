@@ -3,7 +3,7 @@ import { getStorage } from 'https://www.gstatic.com/firebasejs/12.5.0/firebase-s
 import { getAuth, getIdTokenResult, onAuthStateChanged, browserLocalPersistence, setPersistence, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js';
 import { doc, getDocFromServer, getFirestore, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js';
 
-import { mountInbox, clearInbox } from './inbox.js?v=enquiry-trash-1211';
+import { mountInbox, clearInbox } from './inbox.js?v=enquiry-trash-compact-1211';
 import { mountWorkflow, clearWorkflow } from './workflow.js?v=practice-workflow-9';
 
 const app = initializeApp({
