@@ -461,7 +461,7 @@ function renderRecords() {queueMicrotask(filterTimeTab);renderActivityLibrary();
           detail.querySelectorAll('[data-contact-tab]').forEach(b=>b.onclick=()=>preview(index,b.dataset.contactTab));
           detail.querySelector('[data-contact-close]').onclick=()=>{detail.innerHTML='<h3>Contact details</h3><p>Select a contact to preview its profile.</p>';trs.forEach(tr=>{tr.style.background='';tr.setAttribute('aria-selected','false')});};
         }
-        trs.forEach((tr,i)=>{tr.tabIndex=0;tr.style.cursor='pointer';tr.title='Open contact preview';tr.onclick=()=>preview(i);tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();preview(i);}};});
+        trs.forEach((tr,i)=>{tr.tabIndex=0;tr.style.cursor='pointer';tr.title='Open contact preview';tr.onclick=e=>{if(!e.target.closest('[data-pf-delete]'))preview(i);};tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();preview(i);}};});
         preview(selected);
       }
 
