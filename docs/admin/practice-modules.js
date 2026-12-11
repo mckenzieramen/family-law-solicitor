@@ -243,7 +243,7 @@ function downloadAccessDialog(title,message,action='OK',cancel=false){return new
   async function commitDelete(){
     const d=deletionDialog(),b=d.querySelector('[data-confirm-delete]'),r=practiceRecords.find(x=>x.id===pendingRecord);if(!r)return;
     if(related(r).length){d.querySelector('[role=status]').textContent='Linked records found. Deletion blocked.';return;}
-    b.disabled=true;try{await saveDeleted(r.id,true);d.close();}catch(e){d.querySelector('[role=status]').textContent='Unable to delete. Check your owner/admin permissions.';}finally{b.disabled=false;}
+    b.disabled=true;try{await saveDeleted(r.id,true);await window.pfDeleteMotion?.(d);d.close();}catch(e){d.querySelector('[role=status]').textContent='Unable to delete. Check your owner/admin permissions.';}finally{b.disabled=false;}
   }
   function showTrash(){
     if(!canDelete())return;const d=deletionDialog();d.querySelector('[data-pf-title]').textContent='Recently Deleted';
