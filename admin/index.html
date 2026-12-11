@@ -216,6 +216,14 @@ window.pfDeleteMotion=async function(dialog){
  try{if(!reduced){const svg=box.querySelector('svg'),target=svg.getBoundingClientRect(),lid=box.querySelector('[data-lid]'),bin=box.querySelector('[data-bin]');lid.animate([{transform:'none'},{transform:'translate(-3px,-5px) rotate(-20deg)',offset:.15},{transform:'translate(-3px,-5px) rotate(-20deg)',offset:.85},{transform:'none'}],{duration:1050,fill:'forwards'});const letters=[...box.querySelectorAll('span span')];const moves=letters.map((letter,i)=>{const r=letter.getBoundingClientRect(),dx=target.left+target.width/2-r.left-r.width/2;return letter.animate([{transform:'none',opacity:1},{transform:'translate('+dx*.25+'px,10px) rotate(12deg)',offset:.22},{transform:'translate('+dx*.65+'px,-25px) rotate(-22deg)',offset:.55},{transform:'translate('+dx+'px,-15px) scale(.65)',offset:.78},{transform:'translate('+dx+'px,8px) scale(.1)',opacity:0}],{duration:650,delay:i*65,fill:'forwards',easing:'ease-in-out'}).finished;});bin.animate(Array.from({length:13},(_,i)=>({transform:i%2?'translateY(2px) scale(1.08,.94)':'none'})),{duration:450,delay:510});await Promise.all(moves);await new Promise(r=>setTimeout(r,100));}box.innerHTML='<span style="color:#27834b;font:600 17px system-ui">✓ Done</span>';await new Promise(r=>setTimeout(r,350));}finally{box.remove();}
 };
 </script>
+<script>
+(function(){
+ const selector='button[data-remove],button[data-pf-delete],button[data-confirm-delete],#work-delete-confirm,button.eq-delete-action';
+ const icon='<svg data-pf-trash-icon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg>';
+ function decorate(){document.querySelectorAll(selector).forEach(b=>{if(b.querySelector('[data-pf-trash-icon]'))return;if(!/delete/i.test(b.textContent+' '+b.getAttribute('aria-label')))return;b.insertAdjacentHTML('afterbegin',icon);b.classList.add('pf-standard-delete');});}
+ document.addEventListener('DOMContentLoaded',()=>{decorate();let queued=false;new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;decorate();});}).observe(document.body,{childList:true,subtree:true});});
+})();
+</script><style>button.pf-standard-delete{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#b42332;border:1px solid #e7b8bc;border-radius:7px;background:#fff5f5;padding:6px 11px;white-space:nowrap;transition:background .18s,border-color .18s}button.pf-standard-delete:hover{background:#ffe9eb;border-color:#d99ba4}button.pf-standard-delete svg{flex:none}button.pf-standard-delete:disabled{opacity:.6;cursor:wait}</style>
 </head>
 <body class="solicitor-profile">
 <div id="prevail-auth-loader" aria-label="Opening your workspace"><style>@keyframes matterBalance{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}@keyframes matterProgress{from{transform:translateX(-100%)}to{transform:translateX(300%)}}.matter-balance{transform-origin:32px 16px;animation:matterBalance 1.8s ease-in-out infinite}.matter-progress{animation:matterProgress 1.3s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.matter-balance,.matter-progress{animation:none}}</style><div role="status" style="min-height:260px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px"><svg aria-hidden="true" width="62" height="62" viewBox="0 0 64 64" fill="none" stroke="#a47b36" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8V53M20 55H44"/><circle cx="32" cy="7" r="2"/><g class="matter-balance"><path d="M10 16H54M13 16L4 38H22L13 16ZM51 16L42 38H60L51 16Z"/><path d="M4 38Q13 49 22 38M42 38Q51 49 60 38"/></g></svg><div style="font:17px Georgia;letter-spacing:2px">PREVAIL</div><div style="font:10px Georgia;letter-spacing:3px">FAMILY LAW</div><div style="width:85px;height:2px;background:#e7dcc9;overflow:hidden;margin-top:8px"><div class="matter-progress" style="width:35%;height:100%;background:#a47b36"></div></div><div style="font-size:11px;color:#a47b36">Loading workspace records...</div></div></div>
@@ -420,7 +428,7 @@ window.pfDeleteMotion=async function(dialog){
   </section>
   
  </aside>
-<script src="../docs/admin/practice-modules.js?v=editable-matter-reference-34"></script>
+<script src="../docs/admin/practice-modules.js?v=shared-delete-1211"></script>
 <style id="pf-reports-library-v1">
 #work-reports:has(.pf-report-shell) > .module-heading,#work-reports:has(.pf-report-shell) > .pm-heading,#work-reports:has(.pf-report-shell) > header{display:none!important}
 
@@ -578,7 +586,7 @@ if (sampleMode) {
   status.textContent = 'Opening the sample workspace…';
   try {
     const [{mountWorkflow}, {mountInbox}] = await Promise.all([
-      import('../docs/admin/workflow.js?v=calendar-day-actions-1211'),
+      import('../docs/admin/workflow.js?v=shared-delete-1211'),
       import('../docs/admin/inbox.js?v=client-enquiry-tabs-2')
     ]);
     mountWorkflow(null, null, true);
