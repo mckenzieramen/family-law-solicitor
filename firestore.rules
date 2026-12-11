@@ -328,7 +328,11 @@ service cloud.firestore {
         && validFirmRecord(request.resource.data, request.resource.data.firmUid, true);
       allow update: if isFirmStaff()
         && belongsToFirm(resource.data.firmUid)
-        && validFirmRecord(request.resource.data, resource.data.firmUid, false);
+        && validFirmRecord(request.resource.data, resource.data.firmUid, false)
+        && (managesFirm(resource.data.firmUid)
+          || (request.resource.data.payload.get('deleted', false) == resource.data.payload.get('deleted', false)
+            && request.resource.data.payload.get('deletedAt', null) == resource.data.payload.get('deletedAt', null)
+            && request.resource.data.payload.get('deletedBy', '') == resource.data.payload.get('deletedBy', '')));
       allow delete: if managesFirm(resource.data.firmUid);
     }
 
