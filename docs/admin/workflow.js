@@ -1649,6 +1649,7 @@ export function mountWorkflow(db, uid, sampleMode = false, authUser = null) {
       const editor = Object.values(editors).find(entry => entry.id === pendingDelete);
       if (editor && !editor.saving) reset(editor);
       pendingDelete = null;
+      await window.pfDeleteMotion?.(deleteDialog);
       deleteDialog.close();
       notify('Item deleted', deleteName.textContent);
     } catch {
