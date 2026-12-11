@@ -225,7 +225,7 @@ service cloud.firestore {
           && request.resource.data.approvalUpdatedAt == request.time
           && request.resource.data.approvalUpdatedBy == request.auth.uid)
       );
-      allow delete: if false;
+      allow delete: if inboxStaff() && resource.data.kind == 'consultation';
     }
 
     match /supportChats/{chatId} {
