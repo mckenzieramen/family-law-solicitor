@@ -145,6 +145,7 @@ function downloadAccessDialog(title,message,action='OK',cancel=false){return new
   let practiceStop = null;
   let practiceSettingsStop = null;
   let practiceRecords = [];
+  let deletedRecords = [];
   let matterPage = 1;
   const firebaseModuleUrl = 'https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js';
   const storageModuleUrl = 'https://www.gstatic.com/firebasejs/12.5.0/firebase-storage.js';
@@ -207,6 +208,62 @@ function downloadAccessDialog(title,message,action='OK',cancel=false){return new
     const status=form.querySelector('[role="status"]');
     if(status){status.textContent=text;status.dataset.state=error?'error':'success';}
   }
+
+  // Recoverable deletion for legal practice records (never remove related files).
+  const canDelete=()=>!!practiceContext&&['admin','solicitor'].includes(practiceContext.role);
+  const recordName=r=>r.recordType==='matter'?[r.payload?.reference,r.payload?.title].filter(Boolean).join(' — '):[r.payload?.firstName,r.payload?.lastName].filter(Boolean).join(' ')||r.payload?.name||r.payload?.reference||'Client';
+  const norm=v=>String(v||'').trim().toLowerCase();
+  const related=r=>r.recordType==='matter'
+    ?practiceRecords.filter(x=>x.id!==r.id&&x.recordType!=='client'&&x.recordType!=='contact'&&(x.payload?.matterId===r.id||[x.payload?.matter,x.payload?.matterReference].some(v=>[r.payload?.reference,r.payload?.title,r.id].map(norm).includes(norm(v)))))
+    :practiceRecords.filter(x=>x.recordType==='matter'&&[x.payload?.client,x.payload?.clientReference].some(v=>[recordName(r),r.payload?.reference,r.id].map(norm).includes(norm(v))));
+  const deleteCell=r=>'<button type="button" class="pf-delete-record" data-pf-delete="'+safeText(r.id)+'" aria-label="Delete '+safeText(recordName(r))+'">Delete</button>';
+  let pendingRecord=null;
+  function deletionDialog(){
+    let d=document.getElementById('pf-record-delete-dialog');if(d)return d;
+    const style=document.createElement('style');style.textContent='.pf-delete-record,.pf-trash-open{background:#fffaf7;border:1px solid #e5cfc9;border-radius:8px;color:#a03931;padding:7px 10px;cursor:pointer;font-size:12px;font-weight:600}.pf-delete-record:hover,.pf-trash-open:hover{background:#f9e8e4}.pf-trash-open{margin-left:10px}.pf-record-dialog{width:min(500px,94vw);max-height:85vh;overflow:auto;border:1px solid #ded3c4;border-radius:16px;background:#fffdf9;color:#102438;padding:24px;box-shadow:0 18px 50px #10243833}.pf-record-dialog::backdrop{background:#10243888}.pf-record-dialog h3{font:600 23px Georgia,serif;margin:0 0 12px}.pf-record-dialog p{line-height:1.5}.pf-record-dialog footer{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}.pf-record-dialog button{border:1px solid #d8c7ad;border-radius:8px;padding:9px 12px;cursor:pointer;background:#fffdf9;color:#102438}.pf-record-dialog [data-confirm-delete]{background:#a03931;color:white;border-color:#a03931}.pf-trash-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #e8dfd4;padding:10px 0}.pf-record-dialog [role=status]{color:#a03931;min-height:16px;font-size:12px}';document.head.append(style);
+    d=document.createElement('dialog');d.id='pf-record-delete-dialog';d.className='pf-record-dialog';d.innerHTML='<h3 data-pf-title></h3><p data-pf-description></p><div data-pf-list></div><p role="status"></p><footer><button type="button" data-close-pf>Cancel</button><button type="button" data-confirm-delete hidden>Move to Recently Deleted</button></footer>';
+    d.querySelector('[data-close-pf]').onclick=()=>d.close();d.querySelector('[data-confirm-delete]').onclick=commitDelete;
+    document.body.append(d);return d;
+  }
+  function showDelete(r){
+    if(!canDelete())return;
+    const d=deletionDialog(),links=related(r);pendingRecord=r.id;
+    d.querySelector('[data-pf-title]').textContent='Delete '+(r.recordType==='matter'?'matter':'client')+'?';
+    d.querySelector('[data-pf-description]').textContent=links.length?'Cannot delete: '+links.length+' linked legal record(s) must be reviewed first.':'Move “'+recordName(r)+'” to Recently Deleted? This can be restored; linked documents will not be removed.';
+    d.querySelector('[data-pf-list]').replaceChildren();d.querySelector('[role=status]').textContent='';
+    d.querySelector('[data-confirm-delete]').hidden=links.length>0;d.showModal();
+  }
+  async function saveDeleted(id,deleted){
+    if(!canDelete())throw Error('No permission');
+    const r=[...practiceRecords,...deletedRecords].find(x=>x.id===id);if(!r)throw Error('Record unavailable');
+    if(practiceContext.sampleMode){r.payload.deleted=deleted;practiceRecords=practiceRecords.filter(x=>x.id!==id);deletedRecords=deletedRecords.filter(x=>x.id!==id);(deleted?deletedRecords:practiceRecords).push(r);renderRecords();return;}
+    const ctx=practiceContext,fs=await import(firebaseModuleUrl);
+    await fs.updateDoc(fs.doc(ctx.db,'firmRecords',id),deleted?{'payload.deleted':true,'payload.deletedBy':ctx.user.uid,'payload.deletedAt':fs.serverTimestamp(),updatedBy:ctx.user.uid,updatedAt:fs.serverTimestamp()}:{'payload.deleted':false,'payload.deletedBy':fs.deleteField(),'payload.deletedAt':fs.deleteField(),updatedBy:ctx.user.uid,updatedAt:fs.serverTimestamp()});
+  }
+  async function commitDelete(){
+    const d=deletionDialog(),b=d.querySelector('[data-confirm-delete]'),r=practiceRecords.find(x=>x.id===pendingRecord);if(!r)return;
+    if(related(r).length){d.querySelector('[role=status]').textContent='Linked records found. Deletion blocked.';return;}
+    b.disabled=true;try{await saveDeleted(r.id,true);d.close();}catch(e){d.querySelector('[role=status]').textContent='Unable to delete. Check your owner/admin permissions.';}finally{b.disabled=false;}
+  }
+  function showTrash(){
+    if(!canDelete())return;const d=deletionDialog();d.querySelector('[data-pf-title]').textContent='Recently Deleted';
+    d.querySelector('[data-pf-description]').textContent='Archived records stay in Firebase and can be restored.';
+    d.querySelector('[data-confirm-delete]').hidden=true;d.querySelector('[role=status]').textContent='';
+    const rows=deletedRecords.filter(r=>['client','contact','matter'].includes(r.recordType));
+    d.querySelector('[data-pf-list]').innerHTML=rows.length?rows.map(r=>'<div class="pf-trash-row"><span>'+safeText(recordName(r))+' ('+safeText(r.recordType)+')</span><button type="button" data-pf-restore="'+safeText(r.id)+'">Restore</button></div>').join(''):'<p>No deleted client or matter records.</p>';
+    d.showModal();
+  }
+  function trashAction(section){
+    if(!canDelete()||!section||section.querySelector('[data-pf-trash]'))return;
+    const target=section.id==='work-matters'?section.querySelector('.matter-premium-nav'):section.querySelector('.pm-heading,.module-heading,header');
+    if(!target)return;const b=document.createElement('button');b.type='button';b.className='pf-trash-open';b.dataset.pfTrash='1';b.textContent='Recently Deleted';target.append(b);
+  }
+  document.addEventListener('click',async e=>{
+    const del=e.target.closest('[data-pf-delete]');if(del){e.preventDefault();e.stopPropagation();const r=practiceRecords.find(x=>x.id===del.dataset.pfDelete);if(r)showDelete(r);return;}
+    if(e.target.closest('[data-pf-trash]')){e.preventDefault();showTrash();return;}
+    const res=e.target.closest('[data-pf-restore]');if(res){e.preventDefault();res.disabled=true;try{await saveDeleted(res.dataset.pfRestore,false);deletionDialog().close();}catch{deletionDialog().querySelector('[role=status]').textContent='Unable to restore. Check permissions.';}finally{res.disabled=false;}}
+  });
+
   function recordRows(type) {
     return practiceRecords.filter(r=>r.recordType===type)
       .sort((a,b)=>(b.updatedAt?.toMillis?.()||0)-(a.updatedAt?.toMillis?.()||0));
@@ -233,7 +290,7 @@ function downloadAccessDialog(title,message,action='OK',cancel=false){return new
       }
     }
     fitMatterWorkspace(section);
-    const all=recordRows('matter');
+    const all=recordRows('matter');trashAction(section);
     const monthKey=new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Sydney',year:'numeric',month:'2-digit'}).format(new Date());
     const dateKey=value=>{
       if(!value)return '';
@@ -268,11 +325,12 @@ function downloadAccessDialog(title,message,action='OK',cancel=false){return new
     const pages=Math.max(1,Math.ceil(filtered.length/5)); matterPage=Math.min(Math.max(1,matterPage),pages);
     const start=(matterPage-1)*5; const shown=filtered.slice(start,start+5);
     const header=section.querySelector('#pm-matter-table thead tr');if(header&&!header.querySelector('[data-priority-heading]')){const th=document.createElement('th');th.dataset.priorityHeading='1';th.textContent='Priority';header.insertBefore(th,header.children[5]);}const body=section.querySelector('#pm-matter-table tbody');
+    if(header){const old=header.querySelector('[data-pf-actions]');if(canDelete()&&!old){const th=document.createElement('th');th.textContent='Actions';th.dataset.pfActions='1';header.append(th);}else if(!canDelete())old?.remove();}
     if(body)body.innerHTML=shown.length?shown.map(r=>{
       const p=r.payload||{};
       const state=String(p.status||'Active');
-      return '<tr><td><strong class="matter-reference">'+safeText(p.reference||'—')+'</strong></td><td>'+safeText(p.title||'—')+'</td><td>'+safeText(p.client||'—')+'</td><td>'+safeText(p.type||'—')+'</td><td><span class="matter-status-pill" data-status="'+safeText(state.toLowerCase().replaceAll(' ','-'))+'">'+safeText(state)+'</span></td><td data-matter-priority></td><td>'+safeText(p.nextDate?new Intl.DateTimeFormat('en-AU',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(p.nextDate+'T12:00:00Z')):'—')+'</td><td>'+safeText(p.solicitor||'—')+'</td></tr>';
-    }).join(''):emptyRows(8,'No matters match these filters yet.');
+      return '<tr><td><strong class="matter-reference">'+safeText(p.reference||'—')+'</strong></td><td>'+safeText(p.title||'—')+'</td><td>'+safeText(p.client||'—')+'</td><td>'+safeText(p.type||'—')+'</td><td><span class="matter-status-pill" data-status="'+safeText(state.toLowerCase().replaceAll(' ','-'))+'">'+safeText(state)+'</span></td><td data-matter-priority></td><td>'+safeText(p.nextDate?new Intl.DateTimeFormat('en-AU',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(p.nextDate+'T12:00:00Z')):'—')+'</td><td>'+safeText(p.solicitor||'—')+'</td>'+(canDelete()?'<td>'+deleteCell(r)+'</td>':'')+'</tr>';
+    }).join(''):emptyRows(canDelete()?9:8,'No matters match these filters yet.');
     const matterNav=section.querySelector('.matter-premium-nav');if(matterNav){const create=Array.from(section.querySelectorAll('button')).find(b=>/new matter|create matter/i.test(b.textContent));if(create){matterNav.append(create);create.style.cssText+=';margin-left:auto;background:#a47b36;color:white;border-color:#a47b36;font-weight:600;white-space:nowrap';}} 
     section.querySelectorAll('[data-matter-state]').forEach(b=>{const label=b.dataset.matterState;const count=label==='All Matters'?all.length:all.filter(r=>String(r.payload.status||'').toLowerCase()===label.toLowerCase()).length;b.innerHTML=statusIcon(label)+'<span>'+label+' ('+count+')</span>';b.style.display='inline-flex';b.style.alignItems='center';b.style.gap='7px';b.setAttribute('aria-pressed',String(label==='All Matters'?!status:label===status));});
     const detail=section.querySelector('.matter-premium-detail'),grid=section.querySelector('.matter-premium-grid');
@@ -366,7 +424,7 @@ function renderRecords() {queueMicrotask(filterTimeTab);renderActivityLibrary();
       if(type==='invoice'){renderInvoiceWorkspace(module,recordRows('invoice'));continue;}
       let body=module.querySelector('.pm-table tbody'); if(!body)continue;
       let rows=recordRows(type);
-      if(type==='contact') rows=[...rows,...recordRows('client').map(r=>({...r,payload:{...r.payload,type:'Client'}}))];
+      if(type==='contact'){rows=[...rows,...recordRows('client').map(r=>({...r,payload:{...r.payload,type:'Client'}}))];trashAction(module);const head=module.querySelector('.pm-table thead tr');const old=head?.querySelector('[data-pf-actions]');if(canDelete()&&!old){const th=document.createElement('th');th.textContent='Actions';th.dataset.pfActions='1';head.append(th);}else if(!canDelete())old?.remove();}
       const filters=module.querySelector('.pm-searchbar,.pm-toolbar');
       if(filters){
         for(const select of filters.querySelectorAll('select[name="matter"],select[name="client"],select[name="staff"]')){
@@ -384,7 +442,7 @@ function renderRecords() {queueMicrotask(filterTimeTab);renderActivityLibrary();
       }
       if(type==='document'){if(module.dataset.docTab==='recent')rows=rows.filter(r=>{const d=r.createdAt?.toDate?.()||new Date(r.createdAt);return Date.now()-Number(d)<7*86400000&&Number(d)<=Date.now()});renderDocumentDashboard(module,recordRows('document'),rows);}
       if(!rows.length){if(moduleId==='work-time')continue;body.innerHTML=emptyRows(module.querySelectorAll('.pm-table thead th').length,'No records match the current filters.');continue;}
-      body.innerHTML=rows.map(record=>'<tr>'+cells(record).map(cell=>'<td>'+safeText(cell)+'</td>').join('')+'</tr>').join('');
+      body.innerHTML=rows.map(record=>'<tr>'+cells(record).map(cell=>'<td>'+safeText(cell)+'</td>').join('')+(type==='contact'&&canDelete()?'<td>'+deleteCell(record)+'</td>':'')+'</tr>').join('');
       if(type==='document') bindDocumentRows(module,body,rows);
       if(type==='contact'){
         const detail=module.querySelector('.pm-detail-card');
@@ -505,7 +563,7 @@ function renderRecords() {queueMicrotask(filterTimeTab);renderActivityLibrary();
   }
   function billableHours(rows){return rows.reduce((total,row)=>total+(String(row.payload.billable).toLowerCase()==='yes'?(Number(row.payload.hours)||0):0),0);}
   async function connectPractice(context) {
-    practiceStop?.(); practiceStop=null; practiceSettingsStop?.(); practiceSettingsStop=null; practiceRecords=[]; practiceContext=context;
+    practiceStop?.(); practiceStop=null; practiceSettingsStop?.(); practiceSettingsStop=null; practiceRecords=[];deletedRecords=[]; practiceContext=context;
     if(!context||context.sampleMode||!context.db||!context.user||!context.firmUid){
       if(context?.sampleMode){
         const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Sydney',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
@@ -584,7 +642,7 @@ function renderRecords() {queueMicrotask(filterTimeTab);renderActivityLibrary();
       const fs=await import(firebaseModuleUrl);
       const q=fs.query(fs.collection(context.db,'firmRecords'),fs.where('firmUid','==',context.firmUid),fs.limit(250));
       practiceStop=fs.onSnapshot(q,snapshot=>{
-        practiceRecords=snapshot.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.payload?.uploadState!=='pending');
+        const allRows=snapshot.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.payload?.uploadState!=='pending');practiceRecords=allRows.filter(r=>r.payload?.deleted!==true);deletedRecords=allRows.filter(r=>r.payload?.deleted===true);
         stopLoading(false);renderRecords();
       },error=>{
         stopLoading(true);document.querySelectorAll('.pm-dialog [data-preview-form]').forEach(form=>setStatus(form,error.code==='permission-denied'?'Firebase denied access. Check that the latest Firestore rules are deployed.':'Could not load saved firm records.',true));
@@ -606,7 +664,7 @@ function renderRecords() {queueMicrotask(filterTimeTab);renderActivityLibrary();
     }
   }
   window.addEventListener('practice-firebase-ready',event=>{connectPractice(event.detail);});
-  window.addEventListener('practice-firebase-clear',()=>{practiceStop?.();practiceStop=null;practiceSettingsStop?.();practiceSettingsStop=null;practiceContext=null;practiceRecords=[];document.getElementById('prevail-workspace-loader')?.remove();});
+  window.addEventListener('practice-firebase-clear',()=>{practiceStop?.();practiceStop=null;practiceSettingsStop?.();practiceSettingsStop=null;practiceContext=null;practiceRecords=[];deletedRecords=[];document.getElementById('prevail-workspace-loader')?.remove();});
   async function savePracticeForm(form) {
     const context=practiceContext;
     if(context?.sampleMode&&form.closest('dialog')?.id==='pm-matter-dialog'){const {payload}=recordPayload(form);const now=new Date();practiceRecords.push({id:crypto.randomUUID(),recordType:'matter',payload,createdAt:now,updatedAt:{toMillis:()=>now.getTime()}});form.closest('dialog').close();renderRecords();return;}if(context?.sampleMode&&form.closest('dialog')?.id==='pm-invoice'){const {payload}=recordPayload(form);if(!collectInvoice(form,payload))return;const now=new Date();practiceRecords.push({id:crypto.randomUUID(),recordType:'invoice',payload,createdAt:now,updatedAt:{toMillis:()=>now.getTime()}});form.closest('dialog').close();renderRecords();return;}if(!context||context.sampleMode){setStatus(form,'Sign in to the live workspace before saving.',true);return;}
